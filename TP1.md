@@ -32,25 +32,30 @@ Retrouvez les informations suivantes sur le container lancé précédemment :
 
 ### 2.1. Interagir avec un container
 
-1. A quoi servent les options ```i``` et ```t```dans la commande ci-dessus? 
-2. Chaque container Docker est destiné à exécuter une commande unique.  Quelle est-elle dans ce cas-ci? 
-3. Dans le container, quels sont les processus présents?  Et leurs PIDs? 
-4. Avec quel utilisateur êtes-vous loggé? 
-5. Votre container a-t'il accès à Internet?  Qui est son résolveur? 
+1. A quoi servent les options ```i``` et ```t```dans la commande ci-dessus? Permet de créer un container interactif avec un terminal
+2. Chaque container Docker est destiné à exécuter une commande unique.  Quelle est-elle dans ce cas-ci? Ici bash qui ouvre un terminal
+3. Dans le container, quels sont les processus présents?  Et leurs PIDs? On a bash avec un PID 1 et ps aux avec un PID 2
+4. Avec quel utilisateur êtes-vous loggé? A Root
+5. Votre container a-t'il accès à Internet?  Qui est son résolveur? 192.168.65.7, Oui il a accès a internet
 
 ### 2.2. Inspecter un container
 
 
-1. Chaque container dispose d'une interface réseau.  Quelle est l'adresse **IP** de l'interface de votre container? 
-2.  Votre container a-t'il des **ports** ouverts?  
+1. Chaque container dispose d'une interface réseau.  Quelle est l'adresse **IP** de l'interface de votre container? 172.17.0.2
+2.  Votre container a-t'il des **ports** ouverts?  Non
 
 
 ### 2.3. Faire tourner un service dans un container
 
 
 
-- Qu'avez-vous observé au niveau des "ports" ?  Expliquez et illustrez votre réponse avec des screenshots. 
+- Qu'avez-vous observé au niveau des "ports" ?  Expliquez et illustrez votre réponse avec des screenshots. On a donc dit au container qui est sur le port 80 de ce mettre sur notre port 80 avec la commande -p80:80
 
+![Capture d’écran 2025-02-03 162611](https://github.com/user-attachments/assets/68dea0cc-2a44-4f7b-a575-075735f562d8)
+
+![Capture d’écran 2025-02-03 162759](https://github.com/user-attachments/assets/64809433-78ed-4dd8-8bea-063f4c3ef29a)
+
+![Capture d’écran 2025-02-03 162826](https://github.com/user-attachments/assets/cd6cd84d-cdfb-41fc-a6dc-eaa980217dc7)
 
 ## 3. Construire des images
 
