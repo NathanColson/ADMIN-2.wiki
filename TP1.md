@@ -9,22 +9,24 @@ Date de réalisation : 10/02/2025
 
 Pouvez-vous expliquer avec vos mots ce qui s'est passé suite à l'exécution de cette commande? 
 
+En exécutant la commande, Docker a d'abord vérifier si je possédais déjà l'image qui allait permettre de créer le container hello-world. Puisque je ne l'avais pas, il l'a téléchargé et a lancer un container hello-world, qui nous explique les bases de Docker.  
+
 ### 1.2.  Observer un container
 
 
 Retrouvez les informations suivantes sur le container lancé précédemment : 
-1. Quel est son identifiant ? 
-2. Quel est son nom ? 
-3. Quel est son état ? 
-4. Quel est le nom de son image?  Avez-vous vu au point 1.1. d''où cette image provenait?  
-5. Quelle commande le container a-t-il exécuté? 
-6. Si vous avez installer Docker Desktop, pouvez-vous retrouver ces mêmes informations dans l'interface graphique? 
+1. Quel est son identifiant ? 27374735499c
+2. Quel est son nom ? flamboyant_archimedes
+3. Quel est son état ? Exited (0) 5 minutes ago
+4. Quel est le nom de son image?  Avez-vous vu au point 1.1. d''où cette image provenait?  hello-world, il provient d'une librairie d'image pour créer des containers
+5. Quelle commande le container a-t-il exécuté? le container a lancé un ls -a pour avoir des informations sur lui même
+6. Si vous avez installer Docker Desktop, pouvez-vous retrouver ces mêmes informations dans l'interface graphique? Oui je peux retrouver les mêmes informations qu'en ligne de commandes
 
 ### 1.3. Les images 
 
-1. Quelles informations voyez-vous?  Quel est le lien avec ce que vous avez observé auparavant? 
-2. Comparez l'output de cette commande avec la vue correspondante de l'interface graphique.  
-3. Essayez de trouver la commande qui vous permettra de supprimer cette image.  C'est une bonne idée de ne pas conserver les images non utilisées sur votre système de fichiers : même avec la mutualisation de couches, elles prennent de l'espace sur le disque! 
+1. Quelles informations voyez-vous?  Quel est le lien avec ce que vous avez observé auparavant? On a des informations sur l'image qui permet de créer plusieurs containers les mêmes, ici le hello-world
+2. Comparez l'output de cette commande avec la vue correspondante de l'interface graphique. C'est exactement les mêmes informations 
+3. Essayez de trouver la commande qui vous permettra de supprimer cette image.  C'est une bonne idée de ne pas conserver les images non utilisées sur votre système de fichiers : même avec la mutualisation de couches, elles prennent de l'espace sur le disque! La commande c'est docker rmi <nomDeImage> et avant il faut bien supprimer les containers de ses images docker rm <nomContainer>
 
 ## 2. Utiliser un container
 
