@@ -9,12 +9,12 @@ Dans la TODO list ci-dessous, merci d'indiquer ce qui est réalisé et de docume
 
 Indiquez également soigneusement, pour chaque point, comment vous avez **validé** son implémentation. 
 
-- [ ] Mettre à jour le système d'exploitation
-- [ ] Modifier le port d'écoute SSH par défaut.  
-- [ ] Créer un utilisateur avec des droits restreints
-- [ ] Désactiver l'accès SSH de l'utilisateur ```root```
-- [ ] Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
-- [ ] Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH.  Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
+- [ ] Mettre à jour le système d'exploitation (Fait)
+- [ ] Modifier le port d'écoute SSH par défaut. (Fait)
+- [ ] Créer un utilisateur avec des droits restreints (Fait)
+- [ ] Désactiver l'accès SSH de l'utilisateur ```root``` (Fait)
+- [ ] Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre) (Fait)
+- [ ] Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH.  Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre) (Normalement fait mais pas sur)
 
 
 ## 2. Mise en place de l'authentification SSH par clé
