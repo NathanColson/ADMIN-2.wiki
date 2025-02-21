@@ -21,7 +21,7 @@ Indiquez également soigneusement, pour chaque point, comment vous avez **valid�
 
 Indiquez si cette étape est mise en place, et documentez vos commandes.  
 
-Doit etre encore faite (j'ai juste créer un clé priver et publique sur le pc local
+Fait 
 
 ## 3.  Prise en main du VPS
 
