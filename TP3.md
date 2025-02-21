@@ -26,4 +26,14 @@ Fait
 ## 3.  Prise en main du VPS
 
 Indiquez sur quel VPS un site web a été déployé. 
+mkdir ~/mon-site-web
+cd ~/mon-site-web
+nano index.html
+nano Dockerfile
+docker build -t mon-site-web .
+docker run -d -p 80:80 --name mon-site-web mon-site-web
+
+Sur le VPS vps-f7e6d9fb.vps.ovh.net
+
+[Lien du site](http://vps-f7e6d9fb.vps.ovh.net)
 
