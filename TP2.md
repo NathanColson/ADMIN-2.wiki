@@ -7,11 +7,11 @@ Date de réalisation : 23 février 2025
 
 **Documentez les commandes importantes de cette section.**
 
-Création d'un volume Docker :
+Création d'un volume Docker (à adapter) :
 ```$ docker run -p 80:80 --name web-volume –mount source=mon-volume,target=/usr/share/nginx/html/ custom-nginx```
 
 Inspection d'un volume Docker :
-```$ docker volume inspect mon-volume```
+```$ docker volume inspect <nom du volume>```
 
 
 **Quelles sont les différences entre les deux types de volumes utilisés ici ?  Dans quel cas utiliser l'un plutôt que l'autre?**
@@ -29,13 +29,13 @@ Source : https://blog.logrocket.com/docker-volumes-vs-bind-mounts/
 **Documentez les commandes importantes de cette section.**
 
 Création d'un nouveau réseau Docker :
-```$ docker network create my-net```
+```$ docker network create <nom pour le réseau>```
 
 Liste de tous les réseaux Docker existant :
 ```$ docker network ls```
 
 Inspection d'un réseau Docker :
-```$ docker network inspect <nom réseau>```
+```$ docker network inspect <nom du réseau>```
 
 Création d'un nouveau conteneur faisant partie d'un réseau existant au préalable :
 ```$ docker run --net <nom réseau existant> --name <nom pour le conteneur> <nom de l'image>```
