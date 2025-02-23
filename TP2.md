@@ -82,14 +82,14 @@ Une première différence entre ce réseau personnalisé et celui par défaut, e
 
 ## 3. Docker-compose
 
-1. Qu'avez-vous observé lors de cette première expérience avec Docker Compose ?  Faites un court bilan sur base de screenshots.
+**1. Qu'avez-vous observé lors de cette première expérience avec Docker Compose ?  Faites un court bilan sur base de screenshots.**
 
 Rien de particulier n’a été observé, c’est “juste” une façon d’automatiser la création d’une infrastructure. Cependant, une petite différence réside dans le fait que tous les conteneurs créés par ce docker-compose communiquent dans la même fenêtre de terminal.
 
 ⚠️ AJOUTER SCREENSHOT TERMINAL
 
 
-2. Documentez les commandes importantes.
+**2. Documentez les commandes importantes.**
 
 Lancement/création d'une infrastructure Docker sur base d'un fichier "docker-compose.yaml" :
 ```$ docker-compose up```
@@ -112,8 +112,8 @@ Arrêt des conteneurs liés à une infrastructure Docker :
 
 
 ### 4.3. Exemple du tutoriel Docker
-
-1. Quelles sont vos observations suite à la réalisation de ce tutoriel ? 
-2. Sur quelle base les containers sont-ils lancés ? 
-3. Qu'avez-vous appris de nouveau ? 
+⚠️ À COMPLÉTER
+**1. Quelles sont vos observations suite à la réalisation de ce tutoriel ?**
+**2. Sur quelle base les containers sont-ils lancés ?**
+**3. Qu'avez-vous appris de nouveau ?**
 
