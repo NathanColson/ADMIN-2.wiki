@@ -1,6 +1,6 @@
 # TP2 : Suite de la découverte de Docker
 
-Noms des auteurs :  WILLEMS Julien
+Noms des auteurs :  WILLEMS Julien <br>
 Date de réalisation : 23 février 2025
 
 ## 1. Les volumes Docker
@@ -86,7 +86,7 @@ Une première différence entre ce réseau personnalisé et celui par défaut, e
 
 Rien de particulier n’a été observé, c’est “juste” une façon d’automatiser la création d’une infrastructure. Cependant, une petite différence réside dans le fait que tous les conteneurs créés par ce docker-compose communiquent dans la même fenêtre de terminal.
 
-⚠️ AJOUTER SCREENSHOT TERMINAL
+![image](https://github.com/user-attachments/assets/a100c66d-6c05-4202-9570-ca3f3966e969)
 
 
 **2. Documentez les commandes importantes.**
