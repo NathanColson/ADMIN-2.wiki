@@ -94,7 +94,7 @@
 ---
 
 ### **1.6 Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH**  
-- [ ] **Non fait**  
+- [X] **Fait**  
   **Commande** :  
   - Installation de Fail2ban :  
     *sudo apt install fail2ban*  
