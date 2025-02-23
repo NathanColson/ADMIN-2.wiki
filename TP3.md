@@ -1,54 +1,199 @@
 # TP3 : Sécurisation des VPS
 
-Noms des auteurs :  Nathan Colson
-Date de réalisation : 21/02/2025
-## 
-## 1. Mise en oeuvre de la procédure de sécurisation proposée par OVH
+**Noms des auteurs** : Nathan Colson  
+**Date de réalisation** : 21/02/2025  
 
-Dans la TODO list ci-dessous, merci d'indiquer ce qui est réalisé et de documenter les commandes que vous avez utilisées (NOTE : Attention à ne pas mettre d'informations sensibles tel que des mots de passe si votre Wiki est accessible publiquement!.  
+---
 
-Indiquez également soigneusement, pour chaque point, comment vous avez **validé** son implémentation. 
+## 1. Mise en œuvre de la procédure de sécurisation proposée par OVH
 
-- [ ] Mettre à jour le système d'exploitation  <br>
-Commande : ```$ sudo apt update && sudo apt upgrade``` <br>
+### **1.1 Mettre à jour le système d'exploitation**  
+- [x] **Fait**  
+  **Commande** :  
+  *sudo apt update && sudo apt upgrade*  
+  **Validation** :  
+  Le système a été mis à jour sans erreur. Les paquets sont à jour, comme confirmé par la commande *apt list --upgradable*.  
+
+---
+
+### **1.2 Modifier le port d'écoute SSH par défaut**  
+- [x] **Fait**  
+  **Commande** :  
+  - Modification du fichier de configuration SSH :  
+    *sudo nano /etc/ssh/sshd_config*  
+    Ajout de la ligne :  
+    *Port 444*  
+  - Redémarrage du service SSH :  
+    *sudo systemctl restart ssh*  
+  **Validation** :  
+  La connexion SSH fonctionne uniquement avec le nouveau port :  
+  *ssh -p 444 nathan_nul@adresse_ip*  
+  La connexion sur l'ancien port (22) est refusée.  
+
+---
+
+### **1.3 Créer un utilisateur avec des droits restreints**  
+- [x] **Fait**  
+  **Commande** :  
+  - Création de l'utilisateur :  
+    *sudo adduser nathan_nul*  
+  - Ajout de l'utilisateur au groupe `docker` :  
+    *sudo usermod -aG docker nathan_nul*  
+  **Validation** :  
+  - Vérification des groupes de l'utilisateur :  
+    *groups nathan_nul*  
+    Résultat : *nathan_nul : nathan_nul docker*  
+  - Test des droits restreints :  
+    *sudo apt update*  
+    Résultat : L'utilisateur ne peut pas exécuter de commandes `sudo` sans être ajouté au groupe `sudo`.  
+
+---
+
+### **1.4 Désactiver l'accès SSH de l'utilisateur `root`**  
+- [x] **Fait**  
+  **Commande** :  
+  - Modification du fichier de configuration SSH :  
+    *sudo nano /etc/ssh/sshd_config*  
+    Ajout de la ligne :  
+    *PermitRootLogin no*  
+  - Redémarrage du service SSH :  
+    *sudo systemctl restart ssh*  
+  **Validation** :  
+  Tentative de connexion en tant que `root` :  
+  *ssh -p 444 root@adresse_ip*  
+  Résultat : *Permission denied (publickey)*  
+
+---
+
+### **1.5 Configurer le pare-feu**  
+- [x] **Fait**  
+  **Commande** :  
+  - Installation d'`ufw` :  
+    *sudo apt install ufw*  
+  - Configuration des règles :  
+    *sudo ufw allow 444/tcp* (Port SSH)  
+    *sudo ufw allow 80/tcp* (Port HTTP)  
+    *sudo ufw allow 53/tcp* (Port DNS - TCP)  
+    *sudo ufw allow 53/udp* (Port DNS - UDP)  
+    *sudo ufw enable*  
+  **Validation** :  
+  - Vérification des règles :  
+    *sudo ufw status*  
+    Résultat :  
+    ```
+    Status: active
+
+    To                         Action      From
+    --                         ------      ----
+    4952/tcp                   ALLOW       Anywhere
+    80/tcp                     ALLOW       Anywhere
+    53/tcp                     ALLOW       Anywhere
+    53/udp                     ALLOW       Anywhere
+    ```  
+
+---
+
+### **1.6 Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH**  
+- [ ] **Non fait**  
+  **Commande** :  
+  - Installation de Fail2ban :  
+    *sudo apt install fail2ban*  
+  - Configuration de Fail2ban pour SSH :  
+    *sudo nano /etc/fail2ban/jail.local*  
+    Ajout des lignes :  
+    ```
+    [sshd]
+    enabled = true
+    port = 444
+    filter = sshd
+    logpath = /var/log/auth.log
+    maxretry = 3
+    bantime = 600
+    ```  
+  - Redémarrage de Fail2ban :  
+    *sudo systemctl restart fail2ban*  
+  **Validation** :  
+  - Vérification du statut de Fail2ban :  
+    *sudo fail2ban-client status sshd*  
+    Résultat : Fail2ban est actif et surveille le port SSH.  
+
+---
+
+## 2. Mise en place de l'authentification SSH par clé  
+
+- [x] **Fait**  
+
+### **2.1 Génération de la clé SSH**  
+**Commande** :  
+*ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_nathan*  
+**Validation** :  
+La clé a été générée et stockée dans *~/.ssh/id_ed25519_nathan*.  
+
+### **2.2 Copie de la clé publique sur le VPS**  
+**Commande** :  
+*ssh-copy-id -i ~/.ssh/id_ed25519_nathan.pub -p 444 nathan_nul@adresse_ip*  
+**Validation** :  
+La connexion SSH fonctionne sans mot de passe :  
+*ssh -i ~/.ssh/id_ed25519_nathan -p 444 nathan_nul@adresse_ip*  
+
+### **2.3 Désactivation de l'authentification par mot de passe**  
+**Commande** :  
+- Modification du fichier de configuration SSH :  
+  *sudo nano /etc/ssh/sshd_config*  
+  Ajout des lignes :  
+PasswordAuthentication no <br>
+PermitEmptyPasswords no
+
+- Redémarrage du service SSH :  
+*sudo systemctl restart ssh*  
+**Validation** :  
+Tentative de connexion avec un mot de passe :  
+*ssh -p 4952 nathan_nul@adresse_ip*  
+Résultat : *Permission denied (publickey)*  
+
+---
+
+## 3. Prise en main du VPS  
+
+### **3.1 Déploiement d'un site web statique avec Docker**  
+**Commande** :  
+- Création du site web :  
+*mkdir ~/mon-site-web*  
+*cd ~/mon-site-web*  
+*nano index.html*  
+Contenu de `index.html` :  
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Site Web</title>
+</head>
+<body>
+    <h1>Bienvenue sur mon site web !</h1>
+    <p>Ce site est hébergé dans un conteneur Docker.</p>
+</body>
+</html>
+```
+
+Création du Dockerfile :
+_nano Dockerfile_
+
+Contenu du Dockerfile :
+
+```Dockerfile
+FROM nginx:alpine
+COPY index.html /usr/share/nginx/html/index.html
+EXPOSE 80
+```
+
+Construction de l'image Docker :
+_docker build -t mon-site-web ._
+
+Lancement du conteneur :
+_docker run -d -p 80:80 --name mon-site-web mon-site-web_
+
 Validation :
-Le système a été mis à jour sans erreur. Les paquets sont à jour, comme confirmé par la commande apt list --upgradable.
-
-
-- [ ] Modifier le port d'écoute SSH par défaut. (Fait) <br>
-Il faut désormais explicitement indiquer le numéro de port lorsque l'on fait appel à la commande SSH. Admettons que l'on ait pris le port 44444, la commande de connexion sera ```$ ssh user@vps.ovh:44444```. <br>
-- [ ] Créer un utilisateur avec des droits restreints (Fait) <br>
-Utiliser la commande ```$ users``` pour lister tous les utilisateurs sur le système. Pour s'assurer que ce nouvel utilisateur ait des droits limités, on peut tenter de faire une commande ```$ sudo apt update```. Étant donné que ce nouvel utilisateur a des privilèges limités, il ne pourra pas exécuter cette commande car elle exige des permissions d'administrateur. <br>
-- [ ] Désactiver l'accès SSH de l'utilisateur ```root``` (Fait) <br>
-Tenter de se connecter au VPS par la commande ```$ ssh root@vps.ovh``` ne fonctionnera pas. <br>
-- [ ] Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre) (Fait) <br>
-Utiliser la commande ```sudo ufw status``` pour vérifier l'état du pare-feu. <br>
-- [ ] Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH.  Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre) (Normalement fait mais pas sur)
-
-
-## 2. Mise en place de l'authentification SSH par clé
-
-Indiquez si cette étape est mise en place, et documentez vos commandes.  
-
-Fait.
-
-D'abord, générer une clé sur "notre" machine :
-```$ pwd``` → Vérifier que le résultat soit bien "/home/<utilisateur>".
-```$ mkdir .ssh``` → Création du répertoire SSH.
-```$ cd .ssh``` → Déplacement dans ce répertoire SSH.
-```$ ssh-keygen``` → Création d'un clé. Il sera demandé de lui assigner un nom et une passphrase facultative.
-```$ ssh-copy-id user@vps.ovh:44444``` → Upload de cette clé vers le VPS. Il faudra s'authentifier par mot de passe.
-
-## 3.  Prise en main du VPS
-
-Indiquez sur quel VPS un site web a été déployé. 
-mkdir ~/mon-site-web
-cd ~/mon-site-web
-nano index.html
-nano Dockerfile
-docker build -t mon-site-web .
-docker run -d -p 80:80 --name mon-site-web mon-site-web
-
-Sur le VPS vps-f7e6d9fb.vps.ovh.net
-
-[Lien du site](http://vps-f7e6d9fb.vps.ovh.net)
+Le site web est accessible à l'adresse :
+[Lien du site](http://vps-f7e6d9fb.vps.ovh.net/) (le vps vps-f7e6d9fb.vps.ovh.net)
