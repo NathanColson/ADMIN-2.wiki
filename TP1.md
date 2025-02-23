@@ -15,11 +15,11 @@ En exécutant la commande, Docker a d'abord vérifier si je possédais déjà l'
 
 
 **Retrouvez les informations suivantes sur le container lancé précédemment :**
-**1. Quel est son identifiant ?** 27374735499c
-**2. Quel est son nom ?** flamboyant_archimedes
-**3. Quel est son état ?** Exited (0) 5 minutes ago
-**4. Quel est le nom de son image? Avez-vous vu au point 1.1. d''où cette image provenait?**  hello-world, il provient d'une librairie d'image pour créer des containers
-**5. Quelle commande le container a-t-il exécuté?** le container a lancé un ls -a pour avoir des informations sur lui même ⚠️À VÉRIFIER
+**1. Quel est son identifiant ?** 27374735499c <br>
+**2. Quel est son nom ?** flamboyant_archimedes <br>
+**3. Quel est son état ?** Exited (0) 5 minutes ago <br>
+**4. Quel est le nom de son image? Avez-vous vu au point 1.1. d''où cette image provenait?**  hello-world, il provient d'une librairie d'image pour créer des containers <br>
+**5. Quelle commande le container a-t-il exécuté?** le container a lancé un ls -a pour avoir des informations sur lui même ⚠️À VÉRIFIER <br>
 **6. Si vous avez installer Docker Desktop, pouvez-vous retrouver ces mêmes informations dans l'interface graphique?** Oui je peux retrouver les mêmes informations qu'en ligne de commandes
 
 ### 1.3. Les images 
