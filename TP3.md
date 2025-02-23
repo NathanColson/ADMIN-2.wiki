@@ -9,8 +9,12 @@ Dans la TODO list ci-dessous, merci d'indiquer ce qui est réalisé et de docume
 
 Indiquez également soigneusement, pour chaque point, comment vous avez **validé** son implémentation. 
 
-- [ ] Mettre à jour le système d'exploitation (Fait) <br>
+- [ ] Mettre à jour le système d'exploitation  <br>
 Commande : ```$ sudo apt update && sudo apt upgrade``` <br>
+Validation :
+Le système a été mis à jour sans erreur. Les paquets sont à jour, comme confirmé par la commande apt list --upgradable.
+
+
 - [ ] Modifier le port d'écoute SSH par défaut. (Fait) <br>
 Il faut désormais explicitement indiquer le numéro de port lorsque l'on fait appel à la commande SSH. Admettons que l'on ait pris le port 44444, la commande de connexion sera ```$ ssh user@vps.ovh:44444```. <br>
 - [ ] Créer un utilisateur avec des droits restreints (Fait) <br>
@@ -48,4 +52,3 @@ docker run -d -p 80:80 --name mon-site-web mon-site-web
 Sur le VPS vps-f7e6d9fb.vps.ovh.net
 
 [Lien du site](http://vps-f7e6d9fb.vps.ovh.net)
-
