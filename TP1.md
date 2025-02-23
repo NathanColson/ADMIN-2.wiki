@@ -145,6 +145,6 @@ FROM debian:latest
 CMD date
 ```
 
-Ensuite, pour construire l’image, il faut utiliser la commande ```$ docker build -t <nom image*> .```. *Dans ce cas-ci, on utilisera “clock”.
-Voici le résultat :
+Ensuite, pour construire l’image, il faut utiliser la commande ```$ docker build -t <nom image> .```. Dans ce cas-ci, le nom de l'image sera “clock”.
+Voici le résultat : <br>
 ![image](https://github.com/user-attachments/assets/1aa53fae-fe2d-4546-bdb8-ffdda84cef87)
