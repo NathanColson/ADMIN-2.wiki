@@ -15,42 +15,70 @@ En exécutant la commande, Docker a d'abord vérifier si je possédais déjà l'
 
 
 **Retrouvez les informations suivantes sur le container lancé précédemment :**
-**1. Quel est son identifiant ?**
+**1. Quel est son identifiant ?** <br>
 27374735499c <br>
-**2. Quel est son nom ?** flamboyant_archimedes <br>
-**3. Quel est son état ?** Exited (0) 5 minutes ago <br>
-**4. Quel est le nom de son image? Avez-vous vu au point 1.1. d''où cette image provenait?**  hello-world, il provient d'une librairie d'image pour créer des containers <br>
-**5. Quelle commande le container a-t-il exécuté?** le container a lancé un ls -a pour avoir des informations sur lui même ⚠️À VÉRIFIER <br>
-**6. Si vous avez installer Docker Desktop, pouvez-vous retrouver ces mêmes informations dans l'interface graphique?** Oui je peux retrouver les mêmes informations qu'en ligne de commandes
+
+**2. Quel est son nom ?** <br>
+flamboyant_archimedes <br>
+
+**3. Quel est son état ?** <br>
+Exited (0) 5 minutes ago <br>
+
+**4. Quel est le nom de son image? Avez-vous vu au point 1.1. d''où cette image provenait?**  <br>
+hello-world, il provient d'une librairie d'image pour créer des containers <br>
+
+**5. Quelle commande le container a-t-il exécuté?** <br>
+le container a lancé un ls -a pour avoir des informations sur lui même ⚠️ À VÉRIFIER <br>
+
+**6. Si vous avez installer Docker Desktop, pouvez-vous retrouver ces mêmes informations dans l'interface graphique?** <br>
+Oui je peux retrouver les mêmes informations qu'en ligne de commandes
 
 ### 1.3. Les images 
 
-**1. Quelles informations voyez-vous?  Quel est le lien avec ce que vous avez observé auparavant?** On a des informations sur l'image qui permet de créer plusieurs containers les mêmes, ici le hello-world <br>
-**2. Comparez l'output de cette commande avec la vue correspondante de l'interface graphique.** C'est exactement les mêmes informations  <br>
-**3. Essayez de trouver la commande qui vous permettra de supprimer cette image C'est une bonne idée de ne pas conserver les images non utilisées sur votre système de fichiers : même avec la mutualisation de couches, elles prennent de l'espace sur le disque!** La commande c'est ```$ docker rm <nomDeImage>```. Attention, il faut avoir au préalable supprimé tous les conteneurs référençant cette image via la commande ```$ docker container rm <nom du conteneur>``` sinon une erreur apparaîtra.
+**1. Quelles informations voyez-vous?  Quel est le lien avec ce que vous avez observé auparavant?** <br>
+On a des informations sur l'image qui permet de créer plusieurs containers les mêmes, ici le hello-world <br>
+
+**2. Comparez l'output de cette commande avec la vue correspondante de l'interface graphique.** <br>
+C'est exactement les mêmes informations  <br>
+
+**3. Essayez de trouver la commande qui vous permettra de supprimer cette image C'est une bonne idée de ne pas conserver les images non utilisées sur votre système de fichiers : même avec la mutualisation de couches, elles prennent de l'espace sur le disque!** <br>
+La commande c'est ```$ docker rm <nomDeImage>```. Attention, il faut avoir au préalable supprimé tous les conteneurs référençant cette image via la commande ```$ docker container rm <nom du conteneur>``` sinon une erreur apparaîtra.
 
 ## 2. Utiliser un container
 
 ### 2.1. Interagir avec un container
 
-**1. A quoi servent les options ```i``` et ```t```dans la commande ci-dessus?** Permet de créer un container interactif avec un terminal <br>
-**2. Chaque container Docker est destiné à exécuter une commande unique.**  Quelle est-elle dans ce cas-ci? Ici bash qui ouvre un terminal <br>
-**3. Dans le container, quels sont les processus présents?  Et leurs PIDs?** On a bash avec un PID 1 et ps aux avec un PID 2 <br>
-**4. Avec quel utilisateur êtes-vous loggé?** A Root <br>
-**5. Votre container a-t'il accès à Internet?  Qui est son résolveur?** 192.168.65.7, Oui il a accès a internet
+**1. A quoi servent les options ```i``` et ```t```dans la commande ci-dessus?** <br>
+Permet de créer un container interactif avec un terminal <br>
+
+**2. Chaque container Docker est destiné à exécuter une commande unique.** <br>
+Quelle est-elle dans ce cas-ci? Ici bash qui ouvre un terminal <br>
+
+**3. Dans le container, quels sont les processus présents?  Et leurs PIDs?** <br>
+On a bash avec un PID 1 et ps aux avec un PID 2 <br>
+
+**4. Avec quel utilisateur êtes-vous loggé?** <br>
+A Root <br>
+
+**5. Votre container a-t'il accès à Internet?  Qui est son résolveur?** <br>
+192.168.65.7, Oui il a accès a internet
 
 ### 2.2. Inspecter un container
 
 
-**1. Chaque container dispose d'une interface réseau.  Quelle est l'adresse **IP** de l'interface de votre container?** 172.17.0.2 <br>
-**2.  Votre container a-t'il des **ports** ouverts?**  Non
+**1. Chaque container dispose d'une interface réseau.  Quelle est l'adresse **IP** de l'interface de votre container?** <br>
+172.17.0.2 <br>
+
+**2.  Votre container a-t'il des **ports** ouverts?** <br>
+Non
 
 
 ### 2.3. Faire tourner un service dans un container
 
 
 
-**- Qu'avez-vous observé au niveau des "ports" ?  Expliquez et illustrez votre réponse avec des screenshots.** On a donc dit au container qui est sur le port 80 de ce mettre sur notre port 80 avec la commande -p80:80
+**- Qu'avez-vous observé au niveau des "ports" ?  Expliquez et illustrez votre réponse avec des screenshots.** <br>
+On a donc dit au container qui est sur le port 80 de ce mettre sur notre port 80 avec la commande -p80:80
 
 ![Capture d’écran 2025-02-03 162611](https://github.com/user-attachments/assets/68dea0cc-2a44-4f7b-a575-075735f562d8)
 
