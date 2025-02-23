@@ -32,16 +32,16 @@ En exécutant la commande, Docker a d'abord vérifier si je possédais déjà l'
 
 ### 2.1. Interagir avec un container
 
-**1. A quoi servent les options ```i``` et ```t```dans la commande ci-dessus?** Permet de créer un container interactif avec un terminal
-**2. Chaque container Docker est destiné à exécuter une commande unique.**  Quelle est-elle dans ce cas-ci? Ici bash qui ouvre un terminal
-**3. Dans le container, quels sont les processus présents?  Et leurs PIDs?** On a bash avec un PID 1 et ps aux avec un PID 2
-**4. Avec quel utilisateur êtes-vous loggé?** A Root
+**1. A quoi servent les options ```i``` et ```t```dans la commande ci-dessus?** Permet de créer un container interactif avec un terminal <br>
+**2. Chaque container Docker est destiné à exécuter une commande unique.**  Quelle est-elle dans ce cas-ci? Ici bash qui ouvre un terminal <br>
+**3. Dans le container, quels sont les processus présents?  Et leurs PIDs?** On a bash avec un PID 1 et ps aux avec un PID 2 <br>
+**4. Avec quel utilisateur êtes-vous loggé?** A Root <br>
 **5. Votre container a-t'il accès à Internet?  Qui est son résolveur?** 192.168.65.7, Oui il a accès a internet
 
 ### 2.2. Inspecter un container
 
 
-**1. Chaque container dispose d'une interface réseau.  Quelle est l'adresse **IP** de l'interface de votre container?** 172.17.0.2
+**1. Chaque container dispose d'une interface réseau.  Quelle est l'adresse **IP** de l'interface de votre container?** 172.17.0.2 <br>
 **2.  Votre container a-t'il des **ports** ouverts?**  Non
 
 
@@ -62,7 +62,7 @@ En exécutant la commande, Docker a d'abord vérifier si je possédais déjà l'
 ### 3.1. Figer un container
 
 Attacher un terminal Bash à un conteneur en cours d'exécution :
-```$ docker exec -it <nom du conteneur> /bin/bash
+```$ docker exec -it <nom du conteneur> /bin/bash```
 
 Création d'une image sur base d'un conteneur existant :
 ```$ docker container commit <nom du conteneur> <nom pour l'image>```
