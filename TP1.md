@@ -24,8 +24,8 @@ En exécutant la commande, Docker a d'abord vérifier si je possédais déjà l'
 
 ### 1.3. Les images 
 
-**1. Quelles informations voyez-vous?  Quel est le lien avec ce que vous avez observé auparavant?** On a des informations sur l'image qui permet de créer plusieurs containers les mêmes, ici le hello-world
-**2. Comparez l'output de cette commande avec la vue correspondante de l'interface graphique.** C'est exactement les mêmes informations 
+**1. Quelles informations voyez-vous?  Quel est le lien avec ce que vous avez observé auparavant?** On a des informations sur l'image qui permet de créer plusieurs containers les mêmes, ici le hello-world <br>
+**2. Comparez l'output de cette commande avec la vue correspondante de l'interface graphique.** C'est exactement les mêmes informations  <br>
 **3. Essayez de trouver la commande qui vous permettra de supprimer cette image C'est une bonne idée de ne pas conserver les images non utilisées sur votre système de fichiers : même avec la mutualisation de couches, elles prennent de l'espace sur le disque!** La commande c'est ```$ docker rm <nomDeImage>```. Attention, il faut avoir au préalable supprimé tous les conteneurs référençant cette image via la commande ```$ docker container rm <nom du conteneur>``` sinon une erreur apparaîtra.
 
 ## 2. Utiliser un container
