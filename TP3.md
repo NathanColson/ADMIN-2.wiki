@@ -9,16 +9,16 @@ Dans la TODO list ci-dessous, merci d'indiquer ce qui est réalisé et de docume
 
 Indiquez également soigneusement, pour chaque point, comment vous avez **validé** son implémentation. 
 
-- [ ] Mettre à jour le système d'exploitation (Fait)
-Commande : ```$ sudo apt update && sudo apt upgrade```
-- [ ] Modifier le port d'écoute SSH par défaut. (Fait)
-Il faut désormais explicitement indiquer le numéro de port lorsque l'on fait appel à la commande SSH. Admettons que l'on ait pris le port 44444, la commande de connexion sera ```$ ssh user@vps.ovh:44444```.
-- [ ] Créer un utilisateur avec des droits restreints (Fait)
-Utiliser la commande ```$ users``` pour lister tous les utilisateurs sur le système. Pour s'assurer que ce nouvel utilisateur ait des droits limités, on peut tenter de faire une commande ```$ sudo apt update```. Étant donné que ce nouvel utilisateur a des privilèges limités, il ne pourra pas exécuter cette commande car elle exige des permissions d'administrateur.
-- [ ] Désactiver l'accès SSH de l'utilisateur ```root``` (Fait)
-Tenter de se connecter au VPS par la commande ```$ ssh root@vps.ovh``` ne fonctionnera pas.
-- [ ] Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre) (Fait)
-Utiliser la commande ```sudo ufw status``` pour vérifier l'état du pare-feu.
+- [ ] Mettre à jour le système d'exploitation (Fait) <br>
+Commande : ```$ sudo apt update && sudo apt upgrade``` <br>
+- [ ] Modifier le port d'écoute SSH par défaut. (Fait) <br>
+Il faut désormais explicitement indiquer le numéro de port lorsque l'on fait appel à la commande SSH. Admettons que l'on ait pris le port 44444, la commande de connexion sera ```$ ssh user@vps.ovh:44444```. <br>
+- [ ] Créer un utilisateur avec des droits restreints (Fait) <br>
+Utiliser la commande ```$ users``` pour lister tous les utilisateurs sur le système. Pour s'assurer que ce nouvel utilisateur ait des droits limités, on peut tenter de faire une commande ```$ sudo apt update```. Étant donné que ce nouvel utilisateur a des privilèges limités, il ne pourra pas exécuter cette commande car elle exige des permissions d'administrateur. <br>
+- [ ] Désactiver l'accès SSH de l'utilisateur ```root``` (Fait) <br>
+Tenter de se connecter au VPS par la commande ```$ ssh root@vps.ovh``` ne fonctionnera pas. <br>
+- [ ] Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre) (Fait) <br>
+Utiliser la commande ```sudo ufw status``` pour vérifier l'état du pare-feu. <br>
 - [ ] Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH.  Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre) (Normalement fait mais pas sur)
 
 
