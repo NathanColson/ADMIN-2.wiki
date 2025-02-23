@@ -111,15 +111,18 @@ Construction d'une nouvelle image sur base d'un Dockerfile :
 ### 4.1. Démarrer un serveur Web Apache
 
 L’image pour Apache sur Docker Hub est nommée “httpd”. Je démarre un virtualhost sur base de cette image avec ```$ docker run --name serveur_Apache -p80:80 httpd```. Je confirme que cela fonctionne en accédant au port 80 de mon système hôte avec un navigateur.
-⚠️ AJOUTER SCREENSHOT
+![image](https://github.com/user-attachments/assets/4cacd607-fb00-47f6-9134-d0888531ea83)
+
 
 Ensuite, pour lancer un second virtualhost, il suffit d’effectuer la même commande, en prenant soin de choisir un nom de conteneur différent et bien entendu faire une redirection de port adaptée (dans ce cas, de 80 à 8080) : ```$ docker run --name serveur_Apache_2 -p8080:80 httpd```. Comme pour le premier virtualhost, ouvrir un navigateur et se connecter à “localhost:8080” confirme le fonctionnement du serveur.
-⚠️ AJOUTER SCREENSHOT
+![image](https://github.com/user-attachments/assets/b3154860-d6e2-4f1b-8514-34b1fed9ecad)
+
 
 Pour ce qui est de la personnalisation des pages d’accueil, il faut d’abord consulter la documentation de l’image utilisée (httpd) pour savoir où elle est stockée. Pour gagner du temps, j’ai fini par demander à une IA (iask.ai) où se trouvait cette page et il s’avère qu’elle est accessible via ce chemin : /usr/local/apache2/htdocs/index.html.
 
 J’ai donc effectué la commande ```$ docker exec -it serveur_Apache /bin/bash``` pour ouvrir une session bash sur le virtualhost n°1, ensuite ```$ apt update && apt install vim``` pour pouvoir utiliser Vim pour l’édition de fichiers, et ai enfin exécuté ```$ vim /usr/local/apache2/htdocs/index.html``` pour modifier la page d’accueil. On voit que mes modifications fonctionnent lors d’une connexion par navigateur.
-⚠️ AJOUTER SCREENSHOT
+![image](https://github.com/user-attachments/assets/d55e6ad1-0de8-4167-9c7c-55e10d293117)
+
 
 La même opération peut être appliquée pour le virtualhost n°2.
 Voici finalement le contenu du Dockerfile :
@@ -144,4 +147,4 @@ CMD date
 
 Ensuite, pour construire l’image, il faut utiliser la commande ```$ docker build -t <nom image*> .```. *Dans ce cas-ci, on utilisera “clock”.
 Voici le résultat :
-⚠️ AJOUTER SCREENSHOT
+![image](https://github.com/user-attachments/assets/1aa53fae-fe2d-4546-bdb8-ffdda84cef87)
