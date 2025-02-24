@@ -13,6 +13,9 @@ Création d'un volume Docker (à adapter) :
 Inspection d'un volume Docker :
 ```$ docker volume inspect <nom du volume>```
 
+Effectuer un Bind Mount (à adapter) :
+```$ docker run -p80:80 --name=Web --mount type=bind,source="$(pwd)"/html,target=/usr/share/nginx/html/ custom-nginx```
+
 
 **Quelles sont les différences entre les deux types de volumes utilisés ici ?  Dans quel cas utiliser l'un plutôt que l'autre?**
 
