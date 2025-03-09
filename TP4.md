@@ -29,7 +29,20 @@ Quelle procédure de gestion des configurations votre groupe a-t'il choisi ?
 
 ### 1.2.1 Premier test du container
 
-Qu'observez-vous comme comportement pré-défini dans ce serveur Bind?  Indiquez vos observations et vos conclusions.  
+Qu'observez-vous comme comportement pré-défini dans ce serveur Bind?  Indiquez vos observations et vos conclusions.
+
+<img src="https://github.com/ShiSui97x/EphecCourses/blob/main/docs/images/tp4_screenshots/dig_result.png?raw=true" alt="dig_result" width="41%">
+
+Sur l'image ci-dessus, on peut voir:
+
+- Le ```status: NOERROR``` dans le HEADER de la requête, indiquant que la requête a fonctionnée sans aucune erreur.
+
+-  ```;; ANSWER SECTION: www.google.com.         300     IN      A       142.250.74.228```, indiqaunt le TTL (Time To Live, ici = 300s), le type de classe IN (Internet), le type d'enregistrement A (Adresse IPv4) et la valeur de l'adresse IP du serveur web de Google.
+
+Mais également le temps de réponse du serveur, la date et l'heure de la requête.
+
+En conclusion, le serveur Bind fonctionne comme attendu.
+
 ### 1.2.2. Configuration du mode autoritaire 
 
 - Pour chacune des trois fonctionnalités listées plus haut, quelle(s) instruction(s) permet sa mise en oeuvre? 
