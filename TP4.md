@@ -1,19 +1,28 @@
 # # TP4 : Mise en place et sécurisation du DNS public
 
+Noms des auteurs :  Thomas Ciserane, Nathan Colson, WILLEMS Julien
 
-Noms des auteurs :  ....................................
-Date de réalisation : ....................................
+Date de réalisation : 14/03/2025
 
 # 1. Installation et configuration de Bind en tant que serveur autoritaire sur un VPS
 
-Pour pouvoir disposer d'un DNS public, il faut avant tout disposer d'un **nom de domaine**.  Nous utiliserons comme domaine parent le domaine **ephec-ti.be**, et chacun de votre groupe disposera de son propre sous-domaine, nommé selon le pattern suivant : ```l[1|2]-[#groupe].ephec-ti.be```. Par exemple, le groupe 2TL1-1 disposera du nom de domaine ```l1-1.ephec-ti.be```.     
+[TOC]
+
+Pour pouvoir disposer d'un DNS public, il faut avant tout disposer d'un **nom de domaine**.  Nous utiliserons comme domaine parent le domaine **ephec-ti.be**, et chacun de votre groupe disposera de son propre sous-domaine, nommé selon le pattern suivant : ```l[1|2]-[#groupe].ephec-ti.be```. Par exemple, le groupe 2TL1-1 disposera du nom de domaine ```l1-1.ephec-ti.be```.
+
 ## 1.1. Préparation
 
-### Mise en place de l'environnement de travail.  
+### Mise en place de l'environnement de travail  
 
 **Organisation du VPS**
 
 Quelle sera votre hiérarchie de répertoires?  
+
+.
+|
+|- dns
+    |- l1-7.zone
+    |- named.conf
 
 **Votre repository Github et son Wiki**
 
@@ -21,10 +30,12 @@ Quelle structure allez-vous donner au repository et au wiki ?
 
 **Méthode de configuration**
 
-Quelle procédure de gestion des configurations votre groupe a-t'il choisi ? 
-### Nom de domaine 
+Quelle procédure de gestion des configurations votre groupe a-t'il choisi ?
 
-/ 
+### Nom de domaine
+
+l1-7.ephec-ti.be
+
 ## 1.2. Mise en place du serveur autoritaire
 
 ### 1.2.1 Premier test du container
@@ -37,13 +48,13 @@ Sur l'image ci-dessus, on peut voir:
 
 - Le ```status: NOERROR``` dans le HEADER de la requête, indiquant que la requête a fonctionnée sans aucune erreur.
 
--  ```;; ANSWER SECTION: www.google.com.         300     IN      A       142.250.74.228```, indiqaunt le TTL (Time To Live, ici = 300s), le type de classe IN (Internet), le type d'enregistrement A (Adresse IPv4) et la valeur de l'adresse IP du serveur web de Google.
+- ```;; ANSWER SECTION: www.google.com.         300     IN      A       142.250.74.228```, indiqaunt le TTL (Time To Live, ici = 300s), le type de classe IN (Internet), le type d'enregistrement A (Adresse IPv4) et la valeur de l'adresse IP du serveur web de Google.
 
 Mais également le temps de réponse du serveur, la date et l'heure de la requête.
 
 En conclusion, le serveur Bind fonctionne comme attendu.
 
-### 1.2.2. Configuration du mode autoritaire 
+### 1.2.2. Configuration du mode autoritaire
 
 - Pour chacune des trois fonctionnalités listées plus haut, quelle(s) instruction(s) permet sa mise en oeuvre?
 
@@ -85,9 +96,11 @@ Faites le bilan de la validation :
 - Quelles commandes avez-vous utilisées?
 
 Les commandes suivantes :
+
 ```
 docker run -d --name=dns2 -p 53:53/udp -p 53:53/tcp --mount type=bind,source=/home/user/dns/named.conf,target=/etc/bind/named.conf --mount type=bind,source=/home/user/dns/l1-7.zone,target=/etc/bind/l1-7.zone --mount type=bind,source=/home/user/dns/cache,target=/var/cache/bind internetsystemsconsortium/bind9:9.20
 ```
+
 (Il y avait un problème de permission du container pour l'écriture dnas '/var/cache/bind' alors j'ai fais un bind mount de plus pour contouner le problème)
 
 `docker exec -it dns2 /bin/sh` puis `named -g` pour voir les logs
@@ -96,7 +109,7 @@ docker run -d --name=dns2 -p 53:53/udp -p 53:53/tcp --mount type=bind,source=/ho
 
 Après un `dig @localhost www.google.com` on a effectivement plus la même réponse, un warning apparait et l'IP du serveur web de Google n'apparait pas.
 
-<img src="https://github.com/ShiSui97x/EphecCourses/blob/main/docs/images/tp4_screenshots/dig_after_conf.png?raw=true" width="41%"> 
+<img src="https://github.com/ShiSui97x/EphecCourses/blob/main/docs/images/tp4_screenshots/dig_after_conf.png?raw=true" width="41%">
 
 Et maintenant, avec un `dig @localhost l1-7.ephec-ti.be` on peut voir que l'IP du serveur comme attendu.
 
@@ -112,13 +125,14 @@ Cependant, en lançant `named` avec l’option `-g` dans le conteneur (`named -g
 
 Les messages affichés concernent principalement la gestion des clés DNSSEC, qui n’a pas encore été configurée. À ce stade, c'est normal.
 
-<img src="https://github.com/ShiSui97x/EphecCourses/blob/main/docs/images/tp4_screenshots/named_logs.png?raw=true" width="65%">
+<img src="https://github.com/ShiSui97x/EphecCourses/blob/main/docs/images/tp4_screenshots/named_logs.png?raw=true" width="70%">
 
 ## 1.2.3. Construction d'une image pour votre serveur autoritaire
 
 - Documentez votre Dockerfile.
 
-```FROM internetsystemsconsortium/bind9:9.20
+```
+FROM internetsystemsconsortium/bind9:9.20
 
 ADD named.conf /etc/bind/named.conf
 ADD l1-7.zone /etc/bind/l1-7.zone
@@ -137,13 +151,59 @@ J'ai réeffectué les mêmes tests que précédement après avoir créer le fich
 ## 1.3. Délégation de la zone
 
 - Indiquez ici les deux Resource Records à transférer à la zone parente
-- Montrez via des screenshots que la délégation fonctionne.  
+
+```
+l1-7    IN    NS    ns.l1-7.ephec-ti.be.
+ns.l1-7 IN    A     54.36.181.82
+```
+
+- Montrez via des screenshots que la délégation fonctionne.
+
+Résultat de la commande `dig @ns110.ovh.net www.l1-7.ephec-ti.be`, où l’on voit dans la **Authority Section** que les requêtes sont bien déléguées à **ns.l1-7.ephec-ti.be.**, preuve que le domaine parent redirige correctement vers notre serveur DNS.
+
+<img src="https://github.com/ShiSui97x/EphecCourses/blob/main/docs/images/tp4_screenshots/dig_delegation.png?raw=true" width="50%">
+
+Résultat d’un `ping de www.l1-7.ephec-ti.be`, qui prouve que le nom de domaine est bien résolu en une adresse IP, ce qui confirme que notre serveur DNS fournit les bonnes informations.
+
+<img src="https://github.com/ShiSui97x/EphecCourses/blob/main/docs/images/tp4_screenshots/ping_dns.png?raw=true" width="50%">
 
 ## 1.4. Validation du serveur autoritaire
 
 - Indiquez le screenshot avec l'état de validation Zonemaster
+
+<img src="https://github.com/ShiSui97x/EphecCourses/blob/main/docs/images/tp4_screenshots/zonemaster1.png?raw=true" width="40%">
+
+<img src="https://github.com/ShiSui97x/EphecCourses/blob/main/docs/images/tp4_screenshots/zonemaster2.png?raw=true" width="40%">
+
+<img src="https://github.com/ShiSui97x/EphecCourses/blob/main/docs/images/tp4_screenshots/zonemaster3.png?raw=true" width="40%">
+
 - Expliquez avec vos mots ce que signifie chaque test
-- Faites le bilan de cette validation sur votre zone : quels sont les points d'amélioration ?  Si vous pouvez les réalisez, documentez les changements réalisés et montrez bien les screenshots du test de validation Zonemaster avant et après les modifications. 
+
+| **Catégorie**     | **Test**                                         | **Résultat** | **Explication** |
+|-------------------|--------------------------------------------------|--------------|------------------|
+| **System**        | Version du moteur Zonemaster                     | ✅         | Le test confirme que la version 7.1.0 de Zonemaster est utilisée, ce qui permet une exécution correcte de la suite de tests. |
+| **Basic**         | Présence d’un domaine parent et d’un serveur de noms fonctionnel | ✅         | La zone testée dispose bien d’un domaine parent et d’au moins un serveur de noms opérationnel. |
+| **Address**       | Correspondance de l’entrée DNS inverse avec le nom du serveur | ⚠️     | Le nom associé à l’adresse IP du serveur de noms ne correspond pas exactement à celui configuré dans la zone. |
+|                   | Accessibilité globale et présence de l’entrée reverse DNS | ✅         | L’adresse IP du serveur de noms est publique et une entrée de type PTR (reverse DNS) est bien configurée. |
+| **Connectivity**  | Diversité des systèmes autonomes (AS) et des préfixes IP | ⚠️     | Tous les serveurs de noms sont situés dans le même réseau et utilisent le même AS, ce qui limite la tolérance aux pannes réseau. |
+| **Consistency**   | Cohérence des enregistrements SOA et NS, ainsi que des glue records | ✅         | L’ensemble des enregistrements liés à la zone (SOA, NS, glue records) est cohérent entre les différents serveurs. |
+| **DNSSEC**        | Signature de la zone avec DNSSEC et présence d’un enregistrement DS | ⚠️     | La zone n’est pas signée avec DNSSEC et aucun enregistrement DS n’est présent au niveau de la zone parente. |
+| **Delegation**    | Nombre minimal de serveurs de noms et configuration correcte des enregistrements | ❌ / ✅       | La zone ne dispose que d’un seul serveur de noms, ce qui est insuffisant. Les autres paramètres liés à la délégation sont correctement configurés. |
+| **Nameserver**    | Sécurité et compatibilité du serveur de noms     | ⚠️ / ✅       | Le serveur de noms divulgue sa version logicielle. Tous les autres tests (non-récursivité, support EDNS0, transfert AXFR, etc.) sont concluants. |
+| **Syntax**        | Validité syntaxique des champs SOA et des noms de domaine | ⚠️ / ✅       | L’adresse de contact dans le champ RNAME du SOA pourrait être améliorée. Aucune erreur syntaxique bloquante n’est relevée. |
+| **Zone**          | Présence de champs liés aux services mail (MX, SPF) | ⚠️     | La zone ne contient pas d’enregistrements MX ni de politique SPF, ce qui peut poser problème pour l’envoi de mails depuis le domaine. |
+
+---
+
+- Faites le bilan de cette validation sur votre zone : quels sont les points d'amélioration ?  Si vous pouvez les réalisez, documentez les changements réalisés et montrez bien les screenshots du test de validation Zonemaster avant et après les modifications.
+
+Globalement, la validation Zonemaster est plutôt positive. La zone est bien déléguée, le serveur répond correctement et les enregistrements sont cohérents. Quelques remarques sont présentes mais rien de bloquant pour le bon fonctionnement du DNS.
+
+Les points à améliorer concernent surtout :
+
+- Le manque de diversité réseau (un seul serveur de noms, dans un seul AS),
+- L’absence de DNSSEC (signature de la zone),
+- Et des avertissements mineurs comme l’absence d’enregistrements mail (MX, SPF).
 
 ## 1.5. Pour aller plus loin [facultatif]
 
@@ -154,16 +214,86 @@ Si vous avez mis en place un des bonus proposés, documentez votre travail ici.
 ## 2.1. Génération des clés et signature de la zone
 
 - Documentez les modifications effectuées
+
+Après l'ajout de
+
+```
+  inline-signing yes;
+  dnssec-policy default;
+```
+
+Le fichier `named.conf` devient
+
+```
+options {
+    directory "/var/cache/bind/";
+    version "not currently available";
+    allow-query { any; 
+    };
+    allow-query-cache { none; 
+    };
+    recursion no;
+};
+
+zone "l1-7.ephec-ti.be." {
+    type master;
+    file "/etc/bind/l1-7.zone";
+    allow-transfer { none; 
+    };
+    inline-signing yes;
+    dnssec-policy default;
+};
+```
+
 - Après redémarrage de votre serveur, quels changements observez-vous?
+
+Après avoir exécuté la commande `dig @localhost www.l1-7.ephec-ti.be +dnssec`
+
+On peut constater que la zone est signée car elle renvoit un enregistrement de type RRSIG et donc que le serveur applique le protocole DNSSEC correctement.
+
+<img src="https://github.com/ShiSui97x/EphecCourses/blob/main/docs/images/tp4_screenshots/dig_dnssec.png?raw=true" width="60%" alt="dig_dnssec">
 
 ## 2.2. Validation de la clé publique via la zone parente
 
 - Documentez la procédure de création du record DS
-- Reproduisez ici votre record DS. 
+
+Une fois dans le container grâce à la commande `docker exec -it dns-l1-7 sh` et en utilisant la commande `cd /var/cache/bind/`, le record DS a été genéré avec `dnssec-dsfromkey Kl1-7.ephec-ti.be.+yyy+XXXX.key`:
+
+- Reproduisez ici votre record DS.
+
+Voici le Resource Record DS généré à partir de la clé KSK de ma zone :
+
+`l1-7.ephec-ti.be. IN DS 19642 13 2 04E754A4DBE5ADDFA36DEADE04AB6125389770FC59A6304AFF842B4CC93C15F0`
 
 ## 2.3. Tester la sécurisation d'une zone DNS
 
 - Documentez et commentez ici les résultats obtenus en validant votre configuration avec les trois outils mentionnés.
+
+1. **<https://dnssec-analyzer.verisignlabs.com/>** :
+
+    Avec cet outils on vérifie bien que tous les champs sont OK à l'execption du RR DS dans la zone parente.
+
+    <img src="https://github.com/ShiSui97x/EphecCourses/blob/main/docs/images/tp4_screenshots/dnssec_analyzer.png?raw=true" width="40%">
+
+2. **En utilisant dig** :
+
+    1. Après avoir exécuté la commande `dig @1.1.1.1 +dnssec www.nixcraft.com` on peut voir que le **ad** est présent dans les flags ainsi que le record de type RRSIG avec le record A.
+
+    <img src="https://github.com/ShiSui97x/EphecCourses/blob/main/docs/images/tp4_screenshots/dig_dnssec2.png?raw=true" width="65%" alt="dig_dnssec2">
+
+    2. Après avoir exécuté la commande `dig @1.1.1.1 +dnssec dnskey nixcraft.com` on récupère le record de type DNSKEY.
+
+    <img src="https://github.com/ShiSui97x/EphecCourses/blob/main/docs/images/tp4_screenshots/dig_dnssec3.png?raw=true" width="60%" alt="dig_dnssec3">
+
+    3. Après avoir exécuté la commande `dig @1.1.1.1 +dnssec ds nixcraft.com` on récupère le record de type DS.
+
+    <img src="https://github.com/ShiSui97x/EphecCourses/blob/main/docs/images/tp4_screenshots/dig_dnssec4.png?raw=true" width="65%" alt="dig_dnssec4">
+
+3. **En utilisant delv** :
+
+    Après avoir exécuté la commande `delv www.nixcraft.com` on récupère le record de type A ainsi que le record de type RRSIG.
+
+    <img src="https://github.com/ShiSui97x/EphecCourses/blob/main/docs/images/tp4_screenshots/delv_dnssec.png?raw=true" width="100%" alt="delv_dnssec">
 
 ## 2.4. Configurer un résolveur pour valider le DNSSEC
 
@@ -172,7 +302,3 @@ Si vous avez mis en place un des bonus proposés, documentez votre travail ici.
 # Pour aller plus loin (facultatif)
 
 Si vous avez réalisé des bonus, documentez-les ici.  
-
-
-
-
