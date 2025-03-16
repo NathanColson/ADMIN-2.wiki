@@ -6,8 +6,6 @@ Date de réalisation : 14/03/2025
 
 # 1. Installation et configuration de Bind en tant que serveur autoritaire sur un VPS
 
-[TOC]
-
 Pour pouvoir disposer d'un DNS public, il faut avant tout disposer d'un **nom de domaine**.  Nous utiliserons comme domaine parent le domaine **ephec-ti.be**, et chacun de votre groupe disposera de son propre sous-domaine, nommé selon le pattern suivant : ```l[1|2]-[#groupe].ephec-ti.be```. Par exemple, le groupe 2TL1-1 disposera du nom de domaine ```l1-1.ephec-ti.be```.
 
 ## 1.1. Préparation
@@ -16,21 +14,58 @@ Pour pouvoir disposer d'un DNS public, il faut avant tout disposer d'un **nom de
 
 **Organisation du VPS**
 
+On a créé un utilisateur commun dans le groupe **docker** pour tout le groupe avec un accès via clés SSH.
+
 Quelle sera votre hiérarchie de répertoires?  
 
-.
-|
-|- dns
-    |- l1-7.zone
-    |- named.conf
+On a un dossier tps à la racine avec un dossier par TP (tp1, tp2, etc.) contenant les fichiers du projet.
+
+```
+~/tps/
+   ├── tp1/
+   │   ├── Dockerfile
+   │   ├── docker-compose.yml
+   │   └── config/
+   │       └── ...
+   ├── tp2/
+   │   └── ...
+   └── tpN/
+       └── ...
+```
 
 **Votre repository Github et son Wiki**
 
 Quelle structure allez-vous donner au repository et au wiki ?  
 
+Pour centraliser le travail du groupe, nous utilisons un **repository GitHub commun**. Il contient :
+
+- Les **fichiers de configuration** de chaque TP, organisés par dossier.
+- Un **Wiki** attaché au repository, utilisé pour documenter les étapes de mise en place, les choix techniques et les explications demandées dans les énoncés.
+
+#### Structure du repository
+
+```
+.
+├── dns/
+│   ├── named.conf
+│   ├── l1-7.zone
+│   └── ...
+├── web/
+│   └── ...
+└── README.md
+```
+
 **Méthode de configuration**
 
 Quelle procédure de gestion des configurations votre groupe a-t'il choisi ?
+
+#### Mise en place de la configuration & mise en production
+
+Dans un premier temps, nous avons rapidement testé Bind via des commandes `docker run` avec quelques options manuelles pour valider les premières configurations, cette approche nous a permis de lancer rapidement un container et de faire nos premiers essais.
+
+Très vite, nous avons basculé vers une solution plus structurée avec un **Dockerfile personnalisé** et un **docker-compose.yml**, ce qui nous permettait de mieux organiser les fichiers, reproduire l’environnement plus facilement, et éviter les erreurs manuelles.
+
+Plutôt que de monter tout le dossier `/etc/bind` (ce qui aurait pu poser des problèmes de permissions ou écraser les fichiers internes), nous avons uniquement utilisé un **Bind Mount sur `/var/cache/bind`**, afin de conserver les fichiers générés dynamiquement par Bind (comme les clés DNSSEC ou les fichiers `.signed`).
 
 ### Nom de domaine
 
@@ -298,6 +333,8 @@ Voici le Resource Record DS généré à partir de la clé KSK de ma zone :
 ## 2.4. Configurer un résolveur pour valider le DNSSEC
 
 - Quelle(s) instruction(s) Bind permettent de contrôler si un résolveur effectue une validation DNSSEC ou non?  
+
+ Bind utilise l’instruction dnssec-validation yes; pour activer la validation DNSSEC. C’est d’ailleurs activé par défaut dans les versions récentes.
 
 # Pour aller plus loin (facultatif)
 
