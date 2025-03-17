@@ -23,7 +23,7 @@ On a un dossier tps à la racine avec un dossier par TP (tp1, tp2, etc.) contena
 ```
 ~/tps/
    ├── tp4/
-   │   ├── dns/
+   │   └── dns/
    │       ├── Dockerfile
    │       ├── docker-compose.yml
    │       └── config/
