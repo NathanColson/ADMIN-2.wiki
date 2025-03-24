@@ -82,7 +82,7 @@ Le fichier compose.yml a été édité de sorte à : <br>
 
 - Etablissez une procédure de validation de l'isolation de la base de données. <br>
 
-Voici un petit rappel des adresses IP des différents services :
+Voici un petit rappel des adresses IP des différents services : <br>
 ![image](https://github.com/user-attachments/assets/4a93a0ce-27b7-4c37-80d3-7b90490ccfd8)
 
 
