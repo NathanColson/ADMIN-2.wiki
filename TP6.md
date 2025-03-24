@@ -13,6 +13,59 @@ modifié le: 2024-03-14
 
 Documentez et faites le point ici sur l'état de sécurisation de votre serveur.  
 
+## 2.1 Sécurisation du VPS
+
+- **Mises à jour régulières** :
+  - Le serveur est maintenu à jour avec les dernières mises à jour de sécurité via `sudo apt update`.
+- **Désactivation des services inutiles** :
+  - Un audit des services actifs a été effectué avec `sudo systemctl list-units --type=service --state=running`, et les services superflus ont été désactivés.
+- **Contrôle des ports ouverts** :
+  - Les ports ouverts ont été vérifiés avec `sudo netstat -tulnp`, `sudo ss -tulnp` et `sudo nmap -sS -p- <IP_VPS>`.
+
+Les FireWall et Fail2Ban on été configuré lors du TP3. Allez vous référencer sur le wiki du TP3.
+
+## 2.2 Sécurisation de Docker Engine
+
+- **Vérification de la version installée** :
+  - La version de Docker est vérifiée via `docker --version` et maintenue à jour.
+- **Sécurisation des paramètres de Docker** :
+  - Les paramètres de sécurité sont contrôlés avec `sudo docker info | grep Security`.
+  - Restriction des accès à l’API Docker via `/etc/docker/daemon.json` :
+    ```json
+    {
+      "icc": false,
+      "userns-remap": "default"
+    }
+    ```
+  - Redémarrage du service Docker : `sudo systemctl restart docker`
+
+## 2.3 Sécurisation des containers
+
+- **Contrôle des images utilisées** :
+  - Seules des images officielles et sans vulnérabilités sont utilisées (contrôlées via `docker scan <nom_image>`).
+  - Le tag `latest` est évité afin d’assurer la stabilité.
+- **Vérification des ports exposés** :
+  - Commande `docker ps --format "table {{.ID}}\t{{.Image}}\t{{.Ports}}"` exécutée pour vérifier que seuls les ports nécessaires sont exposés.
+  - Un audit complémentaire a été réalisé avec `sudo netstat -tulnp | grep docker` et `sudo ss -tulnp | grep docker`.
+  - Seul le port 80 est publié pour Nginx, la base de données et PHP restent en réseau interne.
+
+## 2.4 Sécurisation des services dans les containers
+
+- **Nginx** :
+  - Désactivation des versions TLS faibles :
+    ```nginx
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ```
+  - Masquage des informations sensibles :
+    ```nginx
+    server_tokens off;
+    ```
+- **Base de données** :
+  - Aucune exposition externe du service MySQL/MariaDB.
+  - Utilisation d’un utilisateur limité pour les connexions.
+
+
+
 # 3. Sécurisation des données
 
 ## 3.1. Isolation de la base de données
