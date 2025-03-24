@@ -70,7 +70,16 @@ Les FireWall et Fail2Ban on été configuré lors du TP3. Allez vous référence
 
 ## 3.1. Isolation de la base de données
 
-- Documentez ici les modifications effectuées sur votre infrastructure pour isoler la base de données.  
+- Documentez ici les modifications effectuées sur votre infrastructure pour isoler la base de données.
+
+Le fichier compose.yml a été édité de sorte à : <br>
+(1) créer deux réseaux distincts "dmz_net et db_net", <br>
+(2) à connecter le serveur web au réseau dmz_net, <br>
+(3) à connecter le serveur php au réseau dmz_net et db_net et <br>
+(4) à connecter la base de données au réseau db_net. <br>
+![image](https://github.com/user-attachments/assets/dffc085c-9579-4dc8-831f-1f6f9009aa4b)
+
+
 - Etablissez une procédure de validation de l'isolation de la base de données.  
 
 ## 3.2. Configuration d'un utilisateur non privilégié
