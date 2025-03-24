@@ -80,14 +80,15 @@ Le fichier compose.yml a été édité de sorte à : <br>
 ![image](https://github.com/user-attachments/assets/dffc085c-9579-4dc8-831f-1f6f9009aa4b)
 
 
-- Etablissez une procédure de validation de l'isolation de la base de données.
-Un ping depuis le serveur web vers le serveur php n'aboutit pas :
+- Etablissez une procédure de validation de l'isolation de la base de données. <br>
+
+Un ping depuis le serveur web vers le serveur php n'aboutit pas : <br>
 ![image](https://github.com/user-attachments/assets/cd18312b-e7e9-4153-bc55-e5f94caca74f)
 
-Un ping entre le serveur php et la base de données fonctionne :
+Un ping entre le serveur php et la base de données fonctionne : <br>
 ![image](https://github.com/user-attachments/assets/915e8fc4-fb29-4e72-8cce-6bad01c1a5a4)
 
-Un ping entre le serveur web et la base de données échoue également :
+Un ping entre le serveur web et la base de données échoue également : <br>
 ![image](https://github.com/user-attachments/assets/e6a421be-c87a-4206-a86c-847889d8b0e3)
 
 
