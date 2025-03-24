@@ -82,6 +82,10 @@ Le fichier compose.yml a été édité de sorte à : <br>
 
 - Etablissez une procédure de validation de l'isolation de la base de données. <br>
 
+Voici un petit rappel des adresses IP des différents services :
+![image](https://github.com/user-attachments/assets/4a93a0ce-27b7-4c37-80d3-7b90490ccfd8)
+
+
 Un ping depuis le serveur web vers le serveur php n'aboutit pas : <br>
 ![image](https://github.com/user-attachments/assets/cd18312b-e7e9-4153-bc55-e5f94caca74f)
 
