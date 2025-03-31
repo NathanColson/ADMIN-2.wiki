@@ -143,15 +143,33 @@ docker run -d --name=dns2 -p 53:53/udp -p 53:53/tcp --mount type=bind,source=/ho
 
 - Quels résultats avez-vous obtenus, et quelles conclusions pouvez-vous en tirer sur le fonctionnement de votre serveur DNS ?
 
-Après un `dig @localhost www.google.com` on a effectivement plus la même réponse, un warning apparait et l'IP du serveur web de Google n'apparait pas.
+Pour rappel, notre serveur DNS se doit de répondre aux exigences suivantes :
+- Interdiction de la récursion et de la mise en cache ; <br>
+- Requêtes acceptées depuis tout l’Internet ; <br>
+- Déﬁnition du serveur en tant que maître de la zone; <br>
+- Désactiver le transfert de zone. <br>
 
-<img src="https://github.com/ShiSui97x/EphecCourses/blob/main/docs/images/tp4_screenshots/dig_after_conf.png?raw=true" width="41%">
+Tout d'abord, l'interdiction de la récursion peut être validée en effectuant des tests avec la commande `dig`. Lorsque la récursion était active, en effectuant la commande `dig @localhost www.google.com`, on obtenait dans sa réponse l'adresse IP de la machine correspondant à "www.google.com". Or, maintenant que ce n'est plus le cas, en entrant cette commande, nous obtenons cette réponse-ci :
 
-Et maintenant, avec un `dig @localhost l1-7.ephec-ti.be` on peut voir que l'IP du serveur comme attendu.
+🚨 AJOUTER IMAGE dig_after_conf
 
-<img src="https://github.com/ShiSui97x/EphecCourses/blob/main/docs/images/tp4_screenshots/dig_l1-7.png?raw=true" width="41%">
+On constate qu'un avertissement apparait indiquant que les requêtes récursives ne sont pas disponibles (1) et enfin que l'adresse IP de Google n'est plus fournie (2). Cela valide le fait que la récursion a été désactivée sur notre serveur DNS.
 
-Je conclus que  notre serveur DNS fonctionne comme attendu.
+Ensuite, cette même opération mais cette fois avec "l1-7.ephec-ti.be" comme cible permet de valider la définition du serveur en tant que maître de la zone car dans la réponse reçue, une adresse IP est fournie :
+
+🚨 AJOUTER IMAGE dig_l1-7
+
+On constate sur l'image attachée que la réponse à la commande `dig @localhost l1-7.ephec-ti.be` fournit l'IP de la machine "www" (1), confirmant donc la définition du serveur en tant que maître de la zone.
+
+Pour ce qui des requêtes acceptées depuis tout l'internet, rien de plus simple. Il suffit de refaire un `dig` depuis une machine externe au VPS via la commande `dig ns.l1-7.ephec-ti.be www.l1-7.ephec-ti.be`, ce qui donnera une réponse similaire à celle-ci :
+
+🚨 AJOUTER IMAGE rep_ext
+
+Dans la réponse, on peut premièrement observer l'adresse IP du serveur de nom (1) (cela confirme qu'il est joignable depuis n'importe où) et secondement celle de la machine "www.l1-7.ephec-ti.be" (2) (tandis que ceci valide qu'il dessert bien la zone dont il est le maître).
+
+Finalement, la désactivation du transfert de zone peut être confirmé par l'absence de records NS ou SOA dans la réponse car ce sont des records que l'on y retrouverait typiquement si le transfert de zone était actif.
+
+Conclusion, nous pouvons affirmer que notre serveur de noms répond aux exigences attendues de sa part.
 
 - Comment avez-vous configuré les logs ? Y avez-vous bien accès ?
 
@@ -182,7 +200,7 @@ J'ai repris l'exemple donné en remplaçant `CMD` par `ENTRYPOINT` car le contai
 
 - Comment avez-vous validé votre image ?
 
-J'ai réeffectué les mêmes tests que précédement après avoir créer le fichier `named.conf` et `l1-7.zone`.
+Afin de valider le bon fonctionnement de l'image, les même tests avec la commande `dig` que ceux effectuées à la validation du point 1.2.2. ont été réalisés après la création des fichiers `named.conf` et `l1-7.zone` et toutes les exigences du serveur DNS ont été satisfaites.
 
 ## 1.3. Délégation de la zone
 
@@ -232,6 +250,10 @@ Résultat d’un `ping de www.l1-7.ephec-ti.be`, qui prouve que le nom de domain
 ---
 
 - Faites le bilan de cette validation sur votre zone : quels sont les points d'amélioration ?  Si vous pouvez les réalisez, documentez les changements réalisés et montrez bien les screenshots du test de validation Zonemaster avant et après les modifications.
+
+Voici le résultat du test sur notre nom de domaine :
+
+🚨 AJOUTER IMAGE zonemaster_result
 
 Globalement, la validation Zonemaster est plutôt positive. La zone est bien déléguée, le serveur répond correctement et les enregistrements sont cohérents. Quelques remarques sont présentes mais rien de bloquant pour le bon fonctionnement du DNS.
 
