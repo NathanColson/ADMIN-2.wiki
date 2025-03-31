@@ -313,21 +313,86 @@ Voici le Resource Record DS généré à partir de la clé KSK de ma zone :
 
 2. **En utilisant dig** :
 
-    1. Après avoir exécuté la commande `dig @1.1.1.1 +dnssec www.nixcraft.com` on peut voir que le **ad** est présent dans les flags ainsi que le record de type RRSIG avec le record A.
+    1. Après avoir exécuté la commande `dig @1.1.1.1 +dnssec www.l1-7.ephec-ti.be` depuis le VPS, on peut voir le record de type RRSIG avec le record A.
 
-    <img src="https://github.com/ShiSui97x/EphecCourses/blob/main/docs/images/tp4_screenshots/dig_dnssec2.png?raw=true" width="65%" alt="dig_dnssec2">
+    ```
+    ; <<>> DiG 9.18.33-1~deb12u2-Debian <<>> @1.1.1.1 +dnssec www.l1-7.ephec-ti.be
+    ; (1 server found)
+    ;; global options: +cmd
+    ;; Got answer:
+    ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 61866
+    ;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
 
-    2. Après avoir exécuté la commande `dig @1.1.1.1 +dnssec dnskey nixcraft.com` on récupère le record de type DNSKEY.
+    ;; OPT PSEUDOSECTION:
+    ; EDNS: version: 0, flags: do; udp: 1232
+    ;; QUESTION SECTION:
+    ;www.l1-7.ephec-ti.be.          IN      A
 
-    <img src="https://github.com/ShiSui97x/EphecCourses/blob/main/docs/images/tp4_screenshots/dig_dnssec3.png?raw=true" width="60%" alt="dig_dnssec3">
+    ;; ANSWER SECTION:
+    www.l1-7.ephec-ti.be.   3600    IN      A       54.36.181.82
+    www.l1-7.ephec-ti.be.   3600    IN      RRSIG   A 13 4 3600 20250414060428 20250331121945 22815 l1-7.ephec-ti.be. ooGrwKfauAC3z0ZltUNgHcrfe1u/uSrGz2f/+GbrIyWjp81+QzGWu6SW vdV2XMU8VFnlCXPFxQGCLeglnLMtIQ==
 
-    3. Après avoir exécuté la commande `dig @1.1.1.1 +dnssec ds nixcraft.com` on récupère le record de type DS.
+    ;; Query time: 35 msec
+    ;; SERVER: 1.1.1.1#53(1.1.1.1) (UDP)
+    ;; WHEN: Mon Mar 31 14:47:25 UTC 2025
+    ;; MSG SIZE  rcvd: 177
+    ```
 
-    <img src="https://github.com/ShiSui97x/EphecCourses/blob/main/docs/images/tp4_screenshots/dig_dnssec4.png?raw=true" width="65%" alt="dig_dnssec4">
+    2. Après avoir exécuté la commande `dig @1.1.1.1 +dnssec dnskey l1-7.ephec-ti.be` depuis le VPS, on récupère le record de type DNSKEY et le record de type RRSIG du DNSKEY.
+
+    ```
+    ; <<>> DiG 9.18.33-1~deb12u2-Debian <<>> @1.1.1.1 +dnssec dnskey l1-7.ephec-ti.be
+    ; (1 server found)
+    ;; global options: +cmd
+    ;; Got answer:
+    ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 9174
+    ;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+    ;; OPT PSEUDOSECTION:
+    ; EDNS: version: 0, flags: do; udp: 1232
+    ;; QUESTION SECTION:
+    ;l1-7.ephec-ti.be.              IN      DNSKEY
+
+    ;; ANSWER SECTION:
+    l1-7.ephec-ti.be.       3600    IN      DNSKEY  257 3 13 +lIGE+oantKL2IKTPH4pGh5ZJMh9Y0aXz508Gg3Heqw07x8dVzb95HE6 /fkQRa46RBUDEAGbew0VfEIRNkGT+Q==
+    l1-7.ephec-ti.be.       3600    IN      RRSIG   DNSKEY 13 3 3600 20250414131945 20250331121945 22815 l1-7.ephec-ti.be. alJmvG2VJdjxZ582VRfLr8fJJeKJ9ZYJG3R5+CplfYNyAUULEoUeJJH/ nRv6Se0xwekVKR2t7TDVPAm+AUT4jg==
+
+    ;; Query time: 35 msec
+    ;; SERVER: 1.1.1.1#53(1.1.1.1) (UDP)
+    ;; WHEN: Mon Mar 31 14:53:43 UTC 2025
+    ;; MSG SIZE  rcvd: 237
+    ```
+
+    3. Après avoir exécuté la commande `dig @1.1.1.1 +dnssec ds l1-7.ephec-ti.be` on récupère le record de type DS, on remarquera que la la zone parente `ephec-ti.be` a été intérogée.
+
+    ```
+    ; <<>> DiG 9.18.33-1~deb12u2-Debian <<>> @1.1.1.1 +dnssec ds l1-7.ephec-ti.be
+    ; (1 server found)
+    ;; global options: +cmd
+    ;; Got answer:
+    ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 64063
+    ;; flags: qr rd ra ad; QUERY: 1, ANSWER: 0, AUTHORITY: 4, ADDITIONAL: 1
+
+    ;; OPT PSEUDOSECTION:
+    ; EDNS: version: 0, flags: do; udp: 1232
+    ;; QUESTION SECTION:
+    ;l1-7.ephec-ti.be.              IN      DS
+
+    ;; AUTHORITY SECTION:
+    ephec-ti.be.            60      IN      SOA     dns110.ovh.net. tech.ovh.net. 2025032801 86400 3600 3600000 60
+    ephec-ti.be.            60      IN      RRSIG   SOA 8 2 3600 20250427090609 20250328090609 591 ephec-ti.be. VFCzmUMVIie+TMcaMDeoYSWRr5RLHw7SKOFTGnPiON2BMA9I9czbBT5N 2NOxnFL38Q1QdAMnf99njBPksPwlRcgzuwMIo6KcLXnOLVd6aVWk9zgp fKnltYfsI8oBg2nQJblGs7H5uWoxjEos9YJn4sHfnOufilkcwIAQOAgk aoc=
+    RBLV28NGD7EK4DTIVSU1MQCJ4BLRJ8G9.ephec-ti.be. 60 IN NSEC3 1 0 0 - S8V06F5U52AMDSNQ3F6M218J4GDGS1CE NS
+    RBLV28NGD7EK4DTIVSU1MQCJ4BLRJ8G9.ephec-ti.be. 60 IN RRSIG NSEC3 8 3 60 20250427090609 20250328090609 591 ephec-ti.be. bxuWHIA4B2B8jHCcy2agUM6+NcKBKTeoipJDA0UnrFmxIzhDUsJq2YFo dklQZ8yo37esy+jTWNzCS1o/qbr/EtF0rgiZGBzMhCfe7anDfD/zm+Oo zb+mSGToImubfQtzfR47DLPklVF5UCHxcQ/Nz/zwqCr5hf3vZ79qNX4+ XbA=
+
+    ;; Query time: 27 msec
+    ;; SERVER: 1.1.1.1#53(1.1.1.1) (UDP)
+    ;; WHEN: Mon Mar 31 14:55:34 UTC 2025
+    ;; MSG SIZE  rcvd: 516
+    ```
 
 3. **En utilisant delv** :
 
-    Après avoir exécuté la commande `delv www.nixcraft.com` on récupère le record de type A ainsi que le record de type RRSIG.
+    Après avoir exécuté la commande `delv www.l1-7.ephec-ti.be` on récupère le record de type A ainsi que le record de type RRSIG.
 
     <img src="https://github.com/ShiSui97x/EphecCourses/blob/main/docs/images/tp4_screenshots/delv_dnssec.png?raw=true" width="100%" alt="delv_dnssec">
 
