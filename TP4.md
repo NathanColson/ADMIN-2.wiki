@@ -151,19 +151,19 @@ Pour rappel, notre serveur DNS se doit de répondre aux exigences suivantes :
 
 Tout d'abord, l'interdiction de la récursion peut être validée en effectuant des tests avec la commande `dig`. Lorsque la récursion était active, en effectuant la commande `dig @localhost www.google.com`, on obtenait dans sa réponse l'adresse IP de la machine correspondant à "www.google.com". Or, maintenant que ce n'est plus le cas, en entrant cette commande, nous obtenons cette réponse-ci :
 
-🚨 AJOUTER IMAGE dig_after_conf
+![image](https://github.com/user-attachments/assets/e9751864-ae4d-49cf-a58a-0a6432397fcd)
 
 On constate qu'un avertissement apparait indiquant que les requêtes récursives ne sont pas disponibles (1) et enfin que l'adresse IP de Google n'est plus fournie (2). Cela valide le fait que la récursion a été désactivée sur notre serveur DNS.
 
 Ensuite, cette même opération mais cette fois avec "l1-7.ephec-ti.be" comme cible permet de valider la définition du serveur en tant que maître de la zone car dans la réponse reçue, une adresse IP est fournie :
 
-🚨 AJOUTER IMAGE dig_l1-7
+![image](https://github.com/user-attachments/assets/e07ee436-fb70-4bd5-9dad-b79c24a15f56)
 
 On constate sur l'image attachée que la réponse à la commande `dig @localhost l1-7.ephec-ti.be` fournit l'IP de la machine "www" (1), confirmant donc la définition du serveur en tant que maître de la zone.
 
 Pour ce qui des requêtes acceptées depuis tout l'internet, rien de plus simple. Il suffit de refaire un `dig` depuis une machine externe au VPS via la commande `dig ns.l1-7.ephec-ti.be www.l1-7.ephec-ti.be`, ce qui donnera une réponse similaire à celle-ci :
 
-🚨 AJOUTER IMAGE rep_ext
+![image](https://github.com/user-attachments/assets/52c6d6f1-c8da-44d7-a7c6-b5787b18b290)
 
 Dans la réponse, on peut premièrement observer l'adresse IP du serveur de nom (1) (cela confirme qu'il est joignable depuis n'importe où) et secondement celle de la machine "www.l1-7.ephec-ti.be" (2) (tandis que ceci valide qu'il dessert bien la zone dont il est le maître).
 
@@ -250,10 +250,6 @@ Résultat d’un `ping de www.l1-7.ephec-ti.be`, qui prouve que le nom de domain
 ---
 
 - Faites le bilan de cette validation sur votre zone : quels sont les points d'amélioration ?  Si vous pouvez les réalisez, documentez les changements réalisés et montrez bien les screenshots du test de validation Zonemaster avant et après les modifications.
-
-Voici le résultat du test sur notre nom de domaine :
-
-🚨 AJOUTER IMAGE zonemaster_result
 
 Globalement, la validation Zonemaster est plutôt positive. La zone est bien déléguée, le serveur répond correctement et les enregistrements sont cohérents. Quelques remarques sont présentes mais rien de bloquant pour le bon fonctionnement du DNS.
 
