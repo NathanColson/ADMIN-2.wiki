@@ -301,11 +301,29 @@ zone "l1-7.ephec-ti.be." {
 
 - Après redémarrage de votre serveur, quels changements observez-vous?
 
-Après avoir exécuté la commande `dig @localhost www.l1-7.ephec-ti.be +dnssec`
+Après avoir exécuté la commande `dig www.l1-7.ephec-ti.be +dnssec` sur un poste autre que VPS, on peut constater que la zone est signée car elle renvoit un enregistrement de type RRSIG et donc que le serveur applique le protocole DNSSEC correctement.
 
-On peut constater que la zone est signée car elle renvoit un enregistrement de type RRSIG et donc que le serveur applique le protocole DNSSEC correctement.
+```
+; <<>> `DiG 9.18.30-0ubuntu0.22.04.2-Ubuntu` (Ubuntu et non Debian [VPS]) <<>> www.l1-7.ephec-ti.be +dnssec
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 25835
+;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
 
-<img src="https://github.com/ShiSui97x/EphecCourses/blob/main/docs/images/tp4_screenshots/dig_dnssec.png?raw=true" width="60%" alt="dig_dnssec">
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;www.l1-7.ephec-ti.be.          IN      A
+
+;; ANSWER SECTION:
+www.l1-7.ephec-ti.be.   916     IN      A       54.36.181.82
+www.l1-7.ephec-ti.be.   916     IN      RRSIG   A 13 4 3600 20250414060428 20250331121945 22815 l1-7.ephec-ti.be. ooGrwKfauAC3z0ZltUNgHcrfe1u/uSrGz2f/+GbrIyWjp81+QzGWu6SW vdV2XMU8VFnlCXPFxQGCLeglnLMtIQ==
+
+;; Query time: 219 msec
+;; SERVER: 10.255.255.254#53(10.255.255.254) (UDP)
+;; WHEN: Mon Mar 31 22:20:31 CEST 2025
+;; MSG SIZE  rcvd: 177
+```
 
 ## 2.2. Validation de la clé publique via la zone parente
 
@@ -408,11 +426,28 @@ Voici le Resource Record DS généré à partir de la clé KSK de ma zone :
     ;; MSG SIZE  rcvd: 516
     ```
 
-3. **En utilisant delv** :
+3. **En utilisant delv** :n
 
     Après avoir exécuté la commande `delv www.l1-7.ephec-ti.be` on récupère le record de type A ainsi que le record de type RRSIG.
 
-    <img src="https://github.com/ShiSui97x/EphecCourses/blob/main/docs/images/tp4_screenshots/delv_dnssec.png?raw=true" width="100%" alt="delv_dnssec">
+    ```
+    ;; validating www.l1-7.ephec-ti.be/A: no valid signature found
+    ; unsigned answer
+    www.l1-7.ephec-ti.be.   3600    IN      A       54.36.181.82
+    www.l1-7.ephec-ti.be.   3600    IN      RRSIG   A 13 4 3600 20250414060428 20250331121945 22815 l1-7.ephec-ti.be. ooGrwKfauAC3z0ZltUNgHcrfe1u/uSrGz2f/+GbrIyWjp81+QzGWu6SW vdV2XMU8VFnlCXPFxQGCLeglnLMtIQ==
+    ```
+
+    Chose intéressante, sur un session Ubunto soit pas sur le VPS, on a ce résulat:
+
+    ```
+    delv www.l1-7.ephec-ti.be
+    ;; broken trust chain resolving 'ephec-ti.be/DS/IN': 10.255.255.254#53
+    ;; broken trust chain resolving 'ephec-ti.be/DNSKEY/IN': 10.255.255.254#53
+    ;; shut down hung fetch while resolving 'www.l1-7.ephec-ti.be/A'
+    ;; resolution failed: operation canceled
+    ```
+
+    Ici la vérification n'a pas pu se faire car effectivement la zone parente ne possède pas le resource record DS de notre zone alors, la chaîne de confiance n'est pas respectée d
 
 ## 2.4. Configurer un résolveur pour valider le DNSSEC
 
@@ -422,4 +457,4 @@ Voici le Resource Record DS généré à partir de la clé KSK de ma zone :
 
 # Pour aller plus loin (facultatif)
 
-Si vous avez réalisé des bonus, documentez-les ici.  
+Si vous avez réalisé des bonus, documentez-les ici.
