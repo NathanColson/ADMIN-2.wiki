@@ -1,15 +1,15 @@
 # TP5 : Configuration du service web public
 
-Noms des auteurs :  Thomas Ciserane, Nathan Colson, WILLEMS Julien
+Noms des auteurs : Thomas Ciserane, Nathan Colson, WILLEMS Julien
 Date de réalisation : 24/03/2025
 
 ### Mise en place de l'environnement de travail
 
-Documentez ou mettez à jour votre documentation concernant votre infrastructure et votre environnement de travail : quels VPS sont utilisés pour quels services?
+**Documentez ou mettez à jour votre documentation concernant votre infrastructure et votre environnement de travail : quels VPS sont utilisés pour quels services?**
 
 VPS de Thomas : Héberge le service web public (Nginx, PHP-FPM, MariaDB).
 
-Pour le service Web en particulier : quelle organisation utilisez-vous pour vos fichiers de config, sur Github et sur le VPS qui héberge le service Web?
+**Pour le service Web en particulier : quelle organisation utilisez-vous pour vos fichiers de config, sur Github et sur le VPS qui héberge le service Web?**
 
 Les fichiers de configuration sont stockés dans un dépôt GitHub pour la gestion des versions.
 
@@ -27,10 +27,12 @@ tp5/
 
 # 1. Configuration de base d'un serveur web
 
-Documentez la première version de votre configuration Web avec :
+**Documentez la première version de votre configuration Web avec :**
 
 ## la configuration de base pour le premier site
+
 ### 1. nginx.conf
+
 ```
 events {
 }
@@ -45,20 +47,23 @@ http {
    }
 }
 ```
+
 ### 2. Fichier index.html (dans html/www/) :
+
 ```html
 <!DOCTYPE html>
 <html>
-<head>
+  <head>
     <title>Welcome to Our Site</title>
-</head>
-<body>
+  </head>
+  <body>
     <h1>Hello, this is group 7's website!</h1>
-</body>
+  </body>
 </html>
 ```
 
 ### 3. DockerFile :
+
 ```Dockerfile
 FROM nginx:latest
 
@@ -85,44 +90,47 @@ EXPOSE 80
 ## le Virtual Hosting
 
 ### 1.nginx.conf
+
 ```
 events {
 }
 
 http {
-    server {
-        listen 80;
-        server_name www.l1-7.ephec-ti.be;
-        index index.html index.php;
-        root /var/www/html/www;
+  server {
+    listen 80;
+    server_name www.l1-7.ephec-ti.be;
+    index index.html index.php;
+    root /var/www/html/www;
+  }
 
-   }
-    server {
+  server {
     listen 80;
     server_name blog.l1-7.ephec-ti.be;
     index index.html index.php;
     root /var/www/html/blog;
-   }
+  }
 }
 ```
+
 ### 2. Fichier index.html (dans html/blog/) :
-```
+
+```html
 <!DOCTYPE html>
 <html>
-<head>
+  <head>
     <title>Blog</title>
-</head>
-<body>
+  </head>
+  <body>
     <h1>Welcome to the Blog!</h1>
-</body>
+  </body>
 </html>
 ```
 
 ### 3. Le visuel :
+
 ![blogVirtualHosting](https://github.com/user-attachments/assets/1035a10d-1e04-4fad-9898-316708d8e028)
 
-
-## 3. la configuration des logs : 
+## 3. la configuration des logs :
 
 ### 1. Modification de nginx.conf pour personnaliser les logs :
 
@@ -148,86 +156,94 @@ http {
     }
 }
 ```
+
 ![loggin](https://github.com/user-attachments/assets/57bc5695-b7c5-4529-a115-398ba7f3e037)
 
+**Prouvez, via quelques screenshots bien choisis et soigneusement expliqués, le bon fonctionnement de chaque élément.**
 
-Prouvez, via quelques screenshots bien choisis et soigneusement expliqués, le bon fonctionnement de chaque élément.
+Le bon fonctionnement des différents serices web peut être prouvé via la capture d'écran suivante :
+
+🚧 AJOUTER preuve_fonctionnement.png
+
+On y constate que le site "bloc.l1-7.ephec-ti.be" a été déployé avec succès et est prêt à servir et la même chose peut être dite concernant le site "www.l1-7.ephec-ti.be".
 
 # 2. Site web dynamique
 
-- Documentez la mise en oeuvre de votre site web dynamique.
+**Documentez la mise en oeuvre de votre site web dynamique.**
 
 ## 2.1.1. Premier test de MariaDB
- Pour commencer, nous avons réalisé un test simple de connexion à une base de données **MariaDB** en exécutant directement un container via la commande suivante :
 
- ```bash
- docker run --name mariadbtest -e MYSQL_ROOT_PASSWORD=mypass --rm -d mariadb
- ```
- Nous avons ensuite récupéré l'adresse IP du container grâce à la commande :
+Pour commencer, nous avons réalisé un test simple de connexion à une base de données **MariaDB** en exécutant directement un container via la commande suivante :
 
- ```bash
- docker inspect mariadbtest | grep "IPAddress"
- ```
+```bash
+docker run --name mariadbtest -e MYSQL_ROOT_PASSWORD=mypass --rm -d mariadb
+```
 
- À l’aide de cette IP, nous avons pu nous connecter à la base de données depuis notre VPS via le client `mysql` :
+Nous avons ensuite récupéré l'adresse IP du container grâce à la commande :
 
- ```bash
- mysql -h <IP_du_container> -u root -p
- ```
+```bash
+docker inspect mariadbtest | grep "IPAddress"
+```
 
- Une fois connectés, nous avons utilisé la commande `SHOW DATABASES;` pour vérifier que l'accès fonctionnait correctement.
+À l’aide de cette IP, nous avons pu nous connecter à la base de données depuis notre VPS via le client `mysql` :
+
+```bash
+mysql -h <IP_du_container> -u root -p
+```
+
+Une fois connectés, nous avons utilisé la commande `SHOW DATABASES;` pour vérifier que l'accès fonctionnait correctement.
 
 <img src="https://github.com/ShiSui97x/EphecCourses/blob/main/docs/images/tp5_screenshots/test_db.png?raw=true" alt="Test de la BDD" width="60%">
  
 ## 2.1.2. Ajouter du contenu à la base de données
 
- Après avoir vérifié la connectivité à MariaDB, nous avons ajouté du contenu de test dans une nouvelle base de données nommée **woodytoys**.  
+Après avoir vérifié la connectivité à MariaDB, nous avons ajouté du contenu de test dans une nouvelle base de données nommée **woodytoys**.
 
- 1. Nous avons d’abord relancé une connexion au container MariaDB via :
+1.  Nous avons d’abord relancé une connexion au container MariaDB via :
 
- ```bash
- mysql -h <IP_du_container> -u root -p
- ```
+```bash
+mysql -h <IP_du_container> -u root -p
+```
 
- 2. Depuis l’interface MariaDB, nous avons créé la base de données :
+2.  Depuis l’interface MariaDB, nous avons créé la base de données :
 
- ```sql
- CREATE DATABASE woodytoys;
- ```
+```sql
+CREATE DATABASE woodytoys;
+```
 
- 3. Ensuite, nous avons créé un fichier `woodytoys.sql` sur notre VPS contenant le script suivant :
+3.  Ensuite, nous avons créé un fichier `woodytoys.sql` sur notre VPS contenant le script suivant :
 
- ```sql
- USE woodytoys;
+```sql
+USE woodytoys;
 
- CREATE TABLE products (
-     id mediumint(8) unsigned NOT NULL auto_increment,
-     product_name varchar(255) default NULL,
-     product_price varchar(255) default NULL,
-     PRIMARY KEY (id)
- ) AUTO_INCREMENT=1;
+CREATE TABLE products (
+    id mediumint(8) unsigned NOT NULL auto_increment,
+    product_name varchar(255) default NULL,
+    product_price varchar(255) default NULL,
+    PRIMARY KEY (id)
+) AUTO_INCREMENT=1;
 
- INSERT INTO products (product_name, product_price) VALUES 
- ("Set de 100 cubes multicolores", "50"),
- ("Yoyo", "10"),
- ("Circuit de billes", "75"),
- ("Arc à flèches", "20"),
- ("Maison de poupées", "150");
- ```
+INSERT INTO products (product_name, product_price) VALUES
+("Set de 100 cubes multicolores", "50"),
+("Yoyo", "10"),
+("Circuit de billes", "75"),
+("Arc à flèches", "20"),
+("Maison de poupées", "150");
+```
 
- 4. Ce fichier a ensuite été injecté dans MariaDB avec la commande :
+4.  Ce fichier a ensuite été injecté dans MariaDB avec la commande :
 
- ```bash
- mysql -h <IP_du_container> -u root -pmypass < woodytoys.sql
- ```
+```bash
+mysql -h <IP_du_container> -u root -pmypass < woodytoys.sql
+```
 
- 5. Enfin, nous avons vérifié l’insertion correcte des données en consultant la base :
+5.  Enfin, nous avons vérifié l’insertion correcte des données en consultant la base :
 
- ```sql
- USE woodytoys;
- SHOW TABLES;
- SELECT * FROM products;
- ```
+```sql
+USE woodytoys;
+SHOW TABLES;
+SELECT * FROM products;
+```
 
 <img src="https://github.com/ShiSui97x/EphecCourses/blob/main/docs/images/tp5_screenshots/woodytoys.png?raw=true" alt="Woodytoys" width="50%">
 
@@ -311,7 +327,7 @@ http {
         index           index.html;
         root            /var/www/html/blog/;
         access_log      /dev/stdout log_per_virtualhost;
-        
+
     }
 }
 ```
@@ -381,7 +397,7 @@ Le scrpit est accessible depuis `http://www.l1-7.ephec-ti.be/catalogue.php`.
 
 <img src="https://github.com/ShiSui97x/EphecCourses/blob/main/docs/images/tp5_screenshots/catalogue.png?raw=true" alt="Catalogue" width="55%">
 
-Ce résulat montre que  l’environnement est correctement configuré, que les **bind mounts fonctionnent**, que **les services communiquent via le réseau Docker**, et que **la base de données est bien initialisée**.
+Ce résulat montre que l’environnement est correctement configuré, que les **bind mounts fonctionnent**, que **les services communiquent via le réseau Docker**, et que **la base de données est bien initialisée**.
 
 ## 2.4. Docker Compose
 
@@ -391,18 +407,18 @@ Une fois tous les services configurés, notre architecture évolue vers la suiva
 tp5/
  ├── compose.yml
  ├── php
- │   └── Dockerfile
+ │   └── Dockerfile
  ├── web
- │   ├── Dockerfile
- │   ├── config
- │   │   └── nginx.conf
- │   └── html
- │       ├── blog
- │       │   └── index.html
- │       └── www
- │           ├── catalogue.php
- │           ├── index.html
- │           └── products.php
+ │   ├── Dockerfile
+ │   ├── config
+ │   │   └── nginx.conf
+ │   └── html
+ │       ├── blog
+ │       │   └── index.html
+ │       └── www
+ │           ├── catalogue.php
+ │           ├── index.html
+ │           └── products.php
  └── woodytoys.sql
 ```
 
@@ -440,8 +456,8 @@ services:
     ports:
       - "${NGINX_PORT}:80"
     volumes:
-      - ./web/html:/var/www/html  # Fichiers du site catalogue & blog
-      - ./web/config/nginx.conf:/etc/nginx/nginx.conf  # Configuration Nginx
+      - ./web/html:/var/www/html # Fichiers du site catalogue & blog
+      - ./web/config/nginx.conf:/etc/nginx/nginx.conf # Configuration Nginx
     depends_on:
       - php
 
@@ -451,8 +467,7 @@ volumes:
 
 #
 
-
-- Rédigez une procédure de validation et les scenarii qu'elle comporte.
+**Rédigez une procédure de validation et les scenario qu'elle comporte.**
 
 Pour valider que notre site web est **correctement connecté à la base de données**, nous avons mis en place une procédure simple, basée sur l'affichage dynamique des données depuis la base.
 
