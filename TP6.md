@@ -115,6 +115,37 @@ PS: À noter ici que le fichier sql ne lit pas le fichier .env, il faut donc le 
 - Documentez la procédure de backup de votre base de données.
 - Si vous avez réalisé le bonus proposé, documentez-le et prouvez son fonctionnement.
 
+Pour le backup plus le plus réaliste que possible, un script `backup_db.sh` a été ajouté au container `mariadb`,  dans le dossier `backups` monté sur `/backups`. Puis un cron a été ajouté au container `mariadb` pour faire le backup tous les jours à 00h00.
+
+**backup_db.sh** :
+
+```sh
+BACKUP_DIR="/backups"
+DB_USER="root"
+DB_PASS="mypass"
+DATE=$(date +\%Y\%m\%d)
+BACKUP_FILE="$BACKUP_DIR/all_databases_$DATE.sql.gz"
+RETENTION_DAYS=3 
+
+mkdir -p "$BACKUP_DIR"
+
+echo "Tentative de dump à $(date)" >> "$BACKUP_DIR"/backup.log 2>&1
+
+/usr/bin/mariadb-dump --all-databases -u$DB_USER -p$DB_PASS | gzip > "$BACKUP_FILE"
+
+echo "Dump terminé à $(date)" >> "$BACKUP_DIR"/backup.log 2>&1
+
+find "$BACKUP_DIR" -type f -name "all_databases_*.sql.gz" -mtime +$RETENTION_DAYS -delete
+
+echo "Backup terminé : $BACKUP_FILE"
+```
+
+**Cron job** :
+
+```cron
+0 0 * * * /bin/bash /backups/backup_db.sh
+```
+
 ## 3.4. Logs de la DB
 
 - Documentez brièvement comment accéder aux logs de la DB.
@@ -210,7 +241,6 @@ Challenges ACME et token utilisé :
  ...
 
  - Quelle est l'URL où se trouve le token sur votre serveur nginx?
-
 
 
  - Voyez-vous le certificat reçu? De combien de parties se compose-t-il?

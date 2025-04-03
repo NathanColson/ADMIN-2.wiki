@@ -366,10 +366,16 @@ Pour ce faire, nous avons créer un fichier `catalogue.php` placé dans le répe
 <h1>Catalogue WoodyToys</h1>
 
 <?php
-$dbname = 'woodytoys';
-$dbuser = 'user';
-$dbpass = 'mypass';
+require_once __DIR__ . '/vendor/autoload.php';
+
+$dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
+$dotenv->load();
+
+$dbname = $_ENV['MYSQL_DATABASE'];
+$dbuser = $_ENV['MYSQL_USER'];
+$dbpass = $_ENV['MYSQL_PASSWORD'];
 $dbhost = 'db';
+
 $connect = mysqli_connect($dbhost, $dbuser, $dbpass) or die("Unable to connect to '$dbhost'");
 mysqli_select_db($connect,$dbname) or die("Could not open the database '$dbname'");
 $result = mysqli_query($connect,"SELECT id, product_name, product_price FROM products");
@@ -490,6 +496,8 @@ Pour valider que notre site web est **correctement connecté à la base de donn�
 - **Test de réussite** : le site affiche bien tous les produits depuis la base.
 - **Test de défaillance base de données** : arrêter le conteneur `db` et vérifier que le site renvoie une erreur contrôlée (ex: "Unable to connect to database").
 - **Test de contenu** : ajouter manuellement un nouveau produit à la base via le client MariaDB, puis recharger la page et vérifier l'affichage.
+
+`IA utilisée uniquement pour 'Procédure de validation' et pas pour 'Scenarios de test recommandés'`
 
 - Appliquez votre procédure de validation à votre configuration et prouvez, via quelques screenshots bien choisis et soigneusement expliqués, que chaque élément fonctionne comme attendu.
 
