@@ -18,11 +18,37 @@ Documentez et faites le point ici sur l'état de sécurisation de votre serveur.
 - **Mises à jour régulières** :
   - Le serveur est maintenu à jour avec les dernières mises à jour de sécurité via `sudo apt update`.
 - **Désactivation des services inutiles** :
-  - Un audit des services actifs a été effectué avec `sudo systemctl list-units --type=service --state=running`, et les services superflus ont été désactivés.
+  - Un audit des services actifs a été effectué avec `sudo systemctl list-units --type=service --state=running`.
+  Puis via `sudo systemctl disable <nom_service>`, pour empêcher le service de se lancer au prochain démarrage et un `sudo systemctl stop <nom_service>`, pour arrêter le service si en cours d'utilisation, les services ci-dessous ont été désactivés:
+
+    - **getty@tty1.service**
+    - **serial-getty@ttyS0.service**
+  
+  Remarque : Le service `qemu-guest-agent.service` n'a pas été désactivé car on ne sait pas si le VPS est une VM ou non et donc ne pas causer de problème.
+
+
 - **Contrôle des ports ouverts** :
   - Les ports ouverts ont été vérifiés avec `sudo netstat -tulnp`, `sudo ss -tulnp` et `sudo nmap -sS -p- <IP_VPS>`.
 
-Les FireWall et Fail2Ban on été configuré lors du TP3. Allez vous référencer sur le wiki du TP3.
+  Uniquement les ports destinés aux TPs ont été ouverts, les autres sont fermés.
+
+De plus fail2ban a également été configuré, voici un extrait du fichier `jail.local` :
+
+```jail.local
+[sshd]
+enabled = true
+port = x
+filter = sshd
+maxretry = 3
+findtime = 5m
+bantime = 30m
+bantime.increment = true
+bantime.factor = 2
+bantime.rndelay = 5m
+bantime.maxtime = 72h
+```
+
+En addition, dans le fichier `sshd_config`, les paramètres de sécurité ont aussi été configurés, notamment `PermitRootLogin no` et `PasswordAuthentication no`. On également ajouté les paramètre `AllowUsers <nom_utilisateur>` afin de permettre l'accès uniquement aux utilisateurs autorisés via leur clé SSH comme seul moyen de connexion au serveur.
 
 ## 2.2 Sécurisation de Docker Engine
 
@@ -145,6 +171,10 @@ echo "Backup terminé : $BACKUP_FILE"
 ```cron
 0 0 * * * /bin/bash /backups/backup_db.sh
 ```
+
+Voici la confirmation de la création du backup :
+
+<img src="https://github.com/ShiSui97x/EphecCourses/blob/main/docs/images/tp5_screenshots/backup.png?raw=true" alt="Backup" width="50%">
 
 ## 3.4. Logs de la DB
 
