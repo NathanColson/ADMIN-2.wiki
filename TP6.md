@@ -174,7 +174,7 @@ echo "Backup terminé : $BACKUP_FILE"
 
 Voici la confirmation de la création du backup :
 
-<img src="https://github.com/ShiSui97x/EphecCourses/blob/main/docs/images/tp5_screenshots/backup.png?raw=true" alt="Backup" width="50%">
+<img src="https://github.com/ShiSui97x/EphecCourses/blob/main/docs/images/tp6_screenshots/backup.png?raw=true" alt="Backup" width="60%">
 
 ## 3.4. Logs de la DB
 
