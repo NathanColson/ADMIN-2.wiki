@@ -1,68 +1,169 @@
 # TP7 : Sécurisation du service mail
 
-Noms des auteurs :  ....................................
-Date de réalisation : ....................................
+Noms des auteurs : CISERANE Thomas, COLSON Nathan, WILLEMS Julien
+Date de réalisation : 3 avril 2025
 
 # Introduction
 
 # Environnement de travail et organisation
 
-Documentez brièvement la répartition de vos services sur les différents VPS, et notamment le service mail.  
- 
-# 1.  Mise en place du service mail
+- Documentez brièvement la répartition de vos services sur les différents VPS, et notamment le service mail.
 
-- Documentez brièvement les étapes principales de la configuration, afin de pouvoir la reproduire en cas de problème.  
-- Indiquez les tests effectués pour vérifier le bon fonctionnement du service mail, sous forme d'une procédure de validation. 
-- Montrez le résultat de cette première évaluation du service mail avec MXToolbox. 
+Tous les services (web, dns, mail...) sont actuellement sur un seul et même VPS.
+
+# 1. Mise en place du service mail
+
+- Documentez brièvement les étapes principales de la configuration, afin de pouvoir la reproduire en cas de problème.
+
+**Configuration au niveau du DNS**
+
+1. Ajouter un MX record dans le serveur DNS :
+   ![](./Attachments/TP7.md/rr_mx_l1-7zone.png)
+2. Présence d'un record A pour la machine tenant le rôle de serveur mail :
+   ![](./Attachments/TP7.md/rr_a_l1-7zone.png)
+3. Configuration du Resource Record PTR du VPS.
+   Ceci a été transmis à l'enseignant étant donné que le PTR se trouve au niveau du fournisseur du VPS :  
+   ❓️
+
+**Récupération des fichiers du serveur mail**
+
+1. Modification du champ hostname dans le fichier "compose.yaml" :
+   ![](./Attachments/TP7.md/contenu_compose-yaml.png)
+2. Modification de la variable SSL_TYPE dans le fichier mailserver.env :
+   ![](./Attachments/TP7.md/variable_SSL_mailserver-env.png)
+
+**Certificats TLS**
+
+1. Fichiers de certification dans le répertoire /etc/letsencrypt :
+   ![](./Attachments/TP7.md/directory_letsencrypt.png)
+2. Volume Docker créé par le fichier "compose.yaml" mettant à disposition les fichiers de certification au serveur mail :
+   ![](./Attachments/TP7.md/compose-yaml_volume_letsencrypt.png)
+
+- Indiquez les tests effectués pour vérifier le bon fonctionnement du service mail, sous forme d'une procédure de validation.
+
+Voici la procédure de validation utilisée pour assurer le bon fonctionnement de notre serveur mail :
+
+1. Démarrage du serveur mail ;
+2. Création de deux nouveaux utilisateurs ;
+3. Accès aux nouvelles boîtes mail via Thunderbird ;
+4. Envoi de mails :  
+   a. Entre les deux comptes ;  
+   b. D'un des comptes vers une adresse extérieure ;  
+   c. D'une adresse extérieure vers un des comptes.
+
+✅ _1. Démarrage du serveur mail :_
+
+![](./Attachments/TP7.md/demarrage_serveur.png)
+
+✅ _2. Création de deux nouveaux utilisateurs :_
+
+Création de deux utilisateurs :
+![](./Attachments/TP7.md/ajout_users_mail.png)
+Confirmation de leur ajout au serveur :
+![](./Attachments/TP7.md/confirmation_ajout_users_mail.png)
+
+✅ _3. Accès aux nouvelles boîtes mail via Thunderbird :_
+
+Entrée des identifiants dans le formulaire :
+![](./Attachments/TP7.md/authentification_thunderbird.png)
+
+Recherche du compte par Thunderbird aboutie :
+![](./Attachments/TP7.md/authentification_thunderbird_2.png)
+
+Finalisation de l'ajout du compte sur Thunderbird :
+![](./Attachments/TP7.md/authentification_thunderbird_3.png)
+
+Boîte mail accessible depuis l'interface de Thunderbird :
+![](./Attachments/TP7.md/authentification_thunderbird_4.png)
+
+✅ _4. Envoi de mails_
+
+✅ a. Entre les deux comptes :
+
+Envoi de Michel vers Gertrude :
+![](./Attachments/TP7.md/michel_sent_gertrude.png)
+
+Gertrude a reçu de Michel :
+![](./Attachments/TP7.md/gertrude_received_michel.png)
+
+✅ b. D'un des comptes vers une adresse extérieure :
+
+Envoi de Michel vers le compte extérieur :
+![](./Attachments/TP7.md/michel_sent_jwillems.png)
+
+Le compte extérieur a reçu le mail de Michel :
+![](./Attachments/TP7.md/jwillems_received_michel.png)
+
+✅ c. D'une adresse extérieure vers un des comptes :
+
+Le compte extérieur a envoyé un mail à Michel :
+![](./Attachments/TP7.md/jwillems_sent_michel.png)
+
+Michel a reçu le mail du compte extérieur :
+![](./Attachments/TP7.md/michel_received_jwillems.png)
+
+- Montrez le résultat de cette première évaluation du service mail avec MXToolbox.
+
+![](./Attachments/TP7.md/test_mxtoolbox.png)
 
 ### Réponses aux questions
 
-1. Comment sont gérés les utilisateurs?  Via les utilisateurs Unix, un fichier, une DB? 
-2. Quel est le format de mailbox utilisé?  
+**1. Comment sont gérés les utilisateurs? Via les utilisateurs Unix, un fichier, une DB?**  
+Sur ce serveur mail, les utilisateurs sont effectivement gérés comme des utilisateurs Unix, signifiant qu'un utilisateur ayant, par exemple, l'adresse mail "michel.aleatoire@fakemail.org" aurait sur la machine (donc ici dans le conteneur) un utilisateur Unix associé "michel.aleatoire".  
+**2. Quel est le format de mailbox utilisé?**
+Dans le cas de l'image que nous utilisons ici, le format "Maildir" est utilisé. Cela signifie concrètement que chaque utilisateur dispose d'un répertoire stocké dans /var/mail et dans chacun de ces répertoires utilisateurs s'y trouvent trois autres : new/, cur/ et tmp/. Illustration : ![Illustration de la structure des répertoires utilisateurs sous format Maildir](./Attachments/TP7.md/maildir_structure.jpg)
 
+- new/ → Les courriels qui ont été reçus mais pas encore lus sont placés ici.
+- cur/ → Les messages qui ont été lus ou qui sont en cours de traitement sont déplacés ici.
+- tmp/ → Stockage temporaire des messages en cours de livraison ou de traitement.
+
+Dans notre cas, notre serveur mail a pour structure ceci (voir image suivante), confirmant donc l'utilisation du format Maildir :
+![](./Attachments/TP7.md/illustration_maildir.png)
 
 # 2. Sécurisation du service mail
-
 
 ## 2.1. Analyse du chiffrement TLS
 
 ### Réponses aux questions
 
 - Indiquez et analyser les ports ouverts pour le chiffrement du mail
-- Analysez votre capture WiresharkDémarrez une capture Wireshark sur votre poste client avant d'envoyer un message depuis un compte de votre domaine, puis de le recevoir.  
-	- Pour l'envoi, quel est le numéro de port utilisé?  S'agit-il de TLS implicite ou explicite (voir STARTTLS) ?
-	- Même question pour la réception.  
+- Analysez votre capture Wireshark
+  - Démarrez une capture Wireshark sur votre poste client avant d'envoyer un message depuis un compte de votre domaine, puis de le recevoir.
+  - Pour l'envoi, quel est le numéro de port utilisé? S'agit-il de TLS implicite ou explicite (voir STARTTLS) ?
+  - Même question pour la réception.
 
 ### Bonus
-Documentez les éventuels bonus mis en place.  
 
-## 2.2.  Authentification du domaine 
+Documentez les éventuels bonus mis en place.
 
-### 2.2.1. L'alignement des records MX-PTR-A 
+## 2.2. Authentification du domaine
 
-Documentez et commentez le résultat MXToolbox de cette étape.  
+### 2.2.1. L'alignement des records MX-PTR-A
+
+Documentez et commentez le résultat MXToolbox de cette étape.
+
 ### 2.2.2. SPF
 
-- Documentez et commentez le résultat MXToolbox de cette étape.  
-- Indiquez les résultats de l'envoi d'un mail vers une adresse extérieure.  
+- Documentez et commentez le résultat MXToolbox de cette étape.
+- Indiquez les résultats de l'envoi d'un mail vers une adresse extérieure.
 
 ### 2.2.3. DKIM
 
-- Documentez brièvement les étapes de mise en place du DKIM. 
+- Documentez brièvement les étapes de mise en place du DKIM.
 - Validez cette configuration en montrant un en-tête de mail
-- Montrez et commentez le résultat de l'analyse DKIM Validator. 
+- Montrez et commentez le résultat de l'analyse DKIM Validator.
 
 ### 2.2.4. DMARC
 
-
-- Documentez brièvement la mise en place du DMARC et commentez le résultat MXToolbox obtenu.  
-- Montrez le score SpamAssassin et commentez-le.  Comment l'optimiser?  
+- Documentez brièvement la mise en place du DMARC et commentez le résultat MXToolbox obtenu.
+- Montrez le score SpamAssassin et commentez-le. Comment l'optimiser?
 
 ## 2.3. Filtrage du spam
 
-- Documentez brièvement l'activation et la configuration de SpamAssassin.  
+- Documentez brièvement l'activation et la configuration de SpamAssassin.
 - Validez son fonctionnement via la réception d'un email valide
 - Validez son fonctionnement via la réception d'un email suspect
 
 # 3. Serveur mail secondaire (bonus)
-Si vous avez mis en place un serveur mail secondaire, documentez la configuration choisie.  
+
+Si vous avez mis en place un serveur mail secondaire, documentez la configuration choisie.
