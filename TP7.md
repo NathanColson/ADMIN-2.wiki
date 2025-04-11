@@ -57,7 +57,7 @@ Voici la procédure de validation utilisée pour assurer le bon fonctionnement d
 
 ✅ _2. Création de deux nouveaux utilisateurs :_
 
-Création de deux utilisateurs :
+Création de deux utilisateurs (Michel et Gertrude) :
 ![](./Attachments/TP7.md/ajout_users_mail.png)
 Confirmation de leur ajout au serveur :
 ![](./Attachments/TP7.md/confirmation_ajout_users_mail.png)
@@ -142,10 +142,17 @@ Documentez les éventuels bonus mis en place.
 
 Documentez et commentez le résultat MXToolbox de cette étape.
 
+
+
 ### 2.2.2. SPF
 
 - Documentez et commentez le résultat MXToolbox de cette étape.
-- Indiquez les résultats de l'envoi d'un mail vers une adresse extérieure.
+Voici le record SPF dans le fichier "l1-7.zone" du serveur DNS :
+![](./Attachments/TP7.md/l1-7_zone_spf.png)
+Cependant, le test sur MXtoolbox échoue ?
+![](./Attachments/TP7.md/test_spf.png)
+- Indiquez les résultats de l'envoi d'un mail vers une adresse extérieure.  
+Se référer à la procédure de validation utilisée pour la certification TLS.
 
 ### 2.2.3. DKIM
 
