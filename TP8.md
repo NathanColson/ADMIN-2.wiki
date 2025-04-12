@@ -101,6 +101,7 @@ Pour changer le type d'un d'un node, on utilise `docker node promote node1 nodeN
 Celles qui seront le plus utiles à notre avis sont `docker node ls` pour un aperçu rapide des nodes, `docker node ps` pour voir les tâches en cours, `docker node inspect` pour voir les informations sur un node en particulier et `docker node update` pour modifier certains paramètres d'un node.
 
 - Après avoir lancé pour la première fois votre service, sur quels nodes ce service est-il exécuté?  Comment avez-vous obtenu la réponse ?
+
 - Le service a été lancé sur un port spécifique.  Sur quel(s) VPS ce port est-il ouvert ?
 - Que se passe-t'il si vous stoppez un node ?  Et si vous aviez 'scalé' votre service à un seul replica et que vous stoppez le node sur lequel il tourne ?
 
