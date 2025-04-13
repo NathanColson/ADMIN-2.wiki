@@ -41,7 +41,7 @@ Envoyer un mail depuis un domaine externe vers une adresse du domaine ayant pour
 
 # 3. Explication du problème
 
-Le bug est encore non résolu. Se référer à l'issue #🚧*Ajouter numéro issue* pour voir quelles démarches et diagnostics ont déjà été effectués dans une tentative de résoudre celui-ci.
+Le bug est encore non résolu. Se référer à l'issue #2 pour voir quelles démarches et diagnostics ont déjà été effectués dans une tentative de résoudre celui-ci.
 
 # 4. Correction du bug
 
