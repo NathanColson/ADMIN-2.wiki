@@ -26,6 +26,9 @@ Image utilisée pour le serveur mail :
 mailserver/docker-mailserver (https://github.com/docker-mailserver/docker-mailserver)
 
 Fichiers de configuration impliqués :
+
+compose.yaml : [compose.yaml](https://github.com/NathanColson/ADMIN-2/blob/main/mail/compose.yaml)
+mailserver.env : [mailserver.env](https://github.com/NathanColson/ADMIN-2/blob/main/mail/mailserver.env)
 🚧 _Ajouter des pointeurs vers les fichiers de configuration dans le repository_
 
 ### Étapes de reproduction du bug
