@@ -49,7 +49,7 @@ Voici la procédure de validation utilisée pour assurer le bon fonctionnement d
 4. Envoi de mails :  
    a. Entre les deux comptes ;  
    b. D'un des comptes vers une adresse extérieure ;  
-   c. D'une adresse extérieure vers un des comptes.
+   c. D'une adresse extériïeure vers un des comptes.
 
 ✅ _1. Démarrage du serveur mail :_
 
@@ -126,11 +126,45 @@ Dans notre cas, notre serveur mail a pour structure ceci (voir image suivante), 
 
 ### Réponses aux questions
 
-- Indiquez et analyser les ports ouverts pour le chiffrement du mail
-- Analysez votre capture Wireshark
-  - Démarrez une capture Wireshark sur votre poste client avant d'envoyer un message depuis un compte de votre domaine, puis de le recevoir.
-  - Pour l'envoi, quel est le numéro de port utilisé? S'agit-il de TLS implicite ou explicite (voir STARTTLS) ?
-  - Même question pour la réception.
+**Indiquez et analyser les ports ouverts pour le chiffrement du mail**  
+Voici tout d'abord la liste de tous les ports ouverts du conteneur :
+
+- `0.0.0.0:25->25/tcp, [::]:25->25/tcp` ;
+- `0.0.0.0:143->143/tcp, [::]:143->143/tcp` ;
+- `0.0.0.0:465->465/tcp, [::]:465->465/tcp` ;
+- `0.0.0.0:587->587/tcp, [::]:587->587/tcp` ;
+- `110/tcp` ;
+- `995/tcp` ;
+- `0.0.0.0:993->993/tcp, [::]:993->993/tcp` ;
+- `4190/tcp mailserver` ;
+- `4190/tcp mailserver`.
+
+Et voici tous ceux impliqués dans le chiffrement des mails :
+
+- `465/tcp` → Pour SMTP avec TLS implicite ;
+- `587/tcp` → Pour SMTPavec STARTTLS ;
+- `143/tcp` → Pour IMAP avec STARTTLS ;
+- `993/tcp` → Pour IMAP avec TLS implicite ;
+- `110/tcp` → Pour POP3 avec STARTTLS ;
+- `995/tcp` → Pour POP3 avec TLS implicite.
+
+**Analysez votre capture Wireshark**
+
+- Démarrez une capture Wireshark sur votre poste client avant d'envoyer un message depuis un compte de votre domaine, puis de le recevoir.
+
+Capture de l'envoi :  
+![](./Attachments/TP7.md/capture_envoi.png)
+Capture de la réception :  
+❓️
+
+- Pour l'envoi, quel est le numéro de port utilisé? S'agit-il de TLS implicite ou explicite (voir STARTTLS) ?
+
+Dans le cas de l'envoi d'un mail, le port nº465, impliquant donc qu'il s'agit de TLS implicite.
+![](./Attachments/TP7.md/port_envoi_message.png)
+
+- Même question pour la réception.
+
+❓️
 
 ### Bonus
 
@@ -140,36 +174,101 @@ Documentez les éventuels bonus mis en place.
 
 ### 2.2.1. L'alignement des records MX-PTR-A
 
-Documentez et commentez le résultat MXToolbox de cette étape.
+**Documentez et commentez le résultat MXToolbox de cette étape.**  
+Voici le résultat du test effectué par MXToolbox :
+![](./Attachments/TP7.md/mx-ptr-a_alignement.png)
+Pour valider ce "test d'alignement", trois records doivent être correctement alignés :
 
-
+- MX record → Il doit pointer vers un hostname valide, comme mail.l1-7,ephec=ti.be ;
+- PTR record → L'adresse IP du serveur ;
+- A record.
 
 ### 2.2.2. SPF
 
 - Documentez et commentez le résultat MXToolbox de cette étape.
+
 Voici le record SPF dans le fichier "l1-7.zone" du serveur DNS :
 ![](./Attachments/TP7.md/l1-7_zone_spf.png)
-Cependant, le test sur MXtoolbox échoue ?
-![](./Attachments/TP7.md/test_spf.png)
-- Indiquez les résultats de l'envoi d'un mail vers une adresse extérieure.  
+
+Et enfin le test effectué par MXtoolbox :
+![](./Attachments/TP7.md/spf_mxtoolbox_test.png)
+
+- Indiquez les résultats de l'envoi d'un mail vers une adresse extérieure.
+
 Se référer à la procédure de validation utilisée pour la certification TLS.
 
 ### 2.2.3. DKIM
 
 - Documentez brièvement les étapes de mise en place du DKIM.
+
+❓️
+
 - Validez cette configuration en montrant un en-tête de mail
+
+❓️
+
 - Montrez et commentez le résultat de l'analyse DKIM Validator.
+
+![](./Attachments/TP7.md/dkim_verif.png)
 
 ### 2.2.4. DMARC
 
 - Documentez brièvement la mise en place du DMARC et commentez le résultat MXToolbox obtenu.
+
+![](./Attachments/TP7.md/mxtoolbox_dmarc.png)
+
 - Montrez le score SpamAssassin et commentez-le. Comment l'optimiser?
+
+Voici le score décerné par l'outil dkimvalidator :
+
+```
+SpamAssassin Score: 0.206  ⚠️
+Message is NOT marked as spam
+Points breakdown:
+ 0.0 RCVD_IN_VALIDITY_CERTIFIED_BLOCKED RBL: ADMINISTRATOR NOTICE:
+                            The query to Validity was blocked.  See
+                            https://knowledge.validity.com/hc/en-us/articles/20961730681243
+                             for more information.
+                          [54.36.181.82 listed in sa-trusted.bondedsender.org]
+ 0.0 URIBL_DBL_BLOCKED_OPENDNS ADMINISTRATOR NOTICE: The query to
+                            dbl.spamhaus.org was blocked due to usage
+                            of an open resolver. See
+                            https://www.spamhaus.org/returnc/pub/
+                            [URIs: ephec-ti.be]
+ 0.0 RCVD_IN_ZEN_BLOCKED_OPENDNS RBL: ADMINISTRATOR NOTICE: The query
+                             to zen.spamhaus.org was blocked due to
+                            usage of an open resolver. See
+                            https://www.spamhaus.org/returnc/pub/
+                            [54.36.181.82 listed in zen.spamhaus.org]
+ 0.0 RCVD_IN_DNSWL_BLOCKED  RBL: ADMINISTRATOR NOTICE: The query to
+                            DNSWL was blocked.  See
+                            http://wiki.apache.org/spamassassin/DnsBlocklists#DnsBlocklists-dnsbl-block
+                             for more information.
+                            [54.36.181.82 listed in list.dnswl.org]
+ 0.0 URIBL_ZEN_BLOCKED_OPENDNS ADMINISTRATOR NOTICE: The query to
+                            zen.spamhaus.org was blocked due to usage
+                            of an open resolver. See
+                            https://www.spamhaus.org/returnc/pub/
+                            [URIs: ephec-ti.be]
+ 0.0 SPF_HELO_NONE          SPF: HELO does not publish an SPF Record
+ 0.1 DKIM_SIGNED            Message has a DKIM or DK signature, not necessarily
+                            valid
+ 0.1 DKIM_INVALID           DKIM or DK signature exists, but is not valid
+```
 
 ## 2.3. Filtrage du spam
 
 - Documentez brièvement l'activation et la configuration de SpamAssassin.
+
+❓️
+
 - Validez son fonctionnement via la réception d'un email valide
+
+Se référer à la section testant l'envoi de mails.
+
 - Validez son fonctionnement via la réception d'un email suspect
+
+❓️ Problème : En envoyant un e-mail spam vers une adresse de notre nom de domaine, SpamAssassin ne réagit pas. Sa configuration est à réviser.
 
 # 3. Serveur mail secondaire (bonus)
 
