@@ -89,7 +89,7 @@ Gertrude a reçu de Michel :
 ✅ b. D'un des comptes vers une adresse extérieure :
 
 Envoi de Michel vers le compte extérieur :
-![](./Attachments/TP7.md/michel_sent_jwillems.png)
+![]()
 
 Le compte extérieur a reçu le mail de Michel :
 ![](./Attachments/TP7.md/jwillems_received_michel.png)
