@@ -70,13 +70,11 @@ Swarm: active
   Is Manager: true
   ClusterID: 2af11tamjbifs48roetsmkvrl
   Managers: 1
-  Nodes: 2
+  Nodes: 3
   Data Path Port: Y
   Orchestration:
    Task History Retention Limit: 5
 ```
-
-** Remarque : `Nodes` ici est à 2 car j'ai rajouté mon PC à défaut d'avoir accès à un autre VPS avec la commande `docker swarm join --token <token> <IP_VPS>:X`
 
 Les ports X et Y on été overts sur le VPS principal sur aux commandes `sudo ufw allow Y/tcp` et `sudo ufw allow X/tcp`.
 
@@ -84,8 +82,9 @@ Nous avons ensuite exécuté la commande `docker node ls`:
 
 ```bash
 ID                            HOSTNAME         STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
-asgm2wa3kkhovux4atvtyhng4     docker-desktop   Ready     Active                          27.5.1
-00df17ej56jnwvx2fps2hqpoq *   main-manager     Ready     Active         Leader           28.0.2
+asgm2wa3kkhovux4atvtyhng4     docker-desktop   Down      Active                          27.5.1
+00df17ej56jnwvx2fps2hqpoq *   main-manager     Ready     Active         Leader           28.0.4
+5jq1in53v02ikg5pk9g8uoq0e     vps-959192a6     Ready     Active                          28.0.4
 ```
 
 Celle-ci montre les informations clés de tous les noeuds, notamment leur statut, leur disponibilité et leur role.
@@ -102,8 +101,44 @@ Celles qui seront le plus utiles à notre avis sont `docker node ls` pour un ape
 
 - Après avoir lancé pour la première fois votre service, sur quels nodes ce service est-il exécuté?  Comment avez-vous obtenu la réponse ?
 
+Le service est exécuté sur les 2 nodes avec le status **Ready**, soit le node **main-manager** et le node **vps-959192a6**. Nous avons obtenu cette information en exécutant la commande `docker service ps <service_name>`.
+
 - Le service a été lancé sur un port spécifique.  Sur quel(s) VPS ce port est-il ouvert ?
+
+Le service a été lancé sur le port 8080 en écoutant le port 80 du services web et il est ouvert sur tout les nodes du Swarm. Avec un `docker service ls`, on peut le voir grâce wildcard `*:8080->80/tcp`.
+
+```bash
+ID             NAME       MODE         REPLICAS   IMAGE                         PORTS
+ivkn5newfmg1   woodyweb   replicated   2/2        goatuser17/woodytoys-web:v1   *:8080->80/tcp
+```
+
 - Que se passe-t'il si vous stoppez un node ?  Et si vous aviez 'scalé' votre service à un seul replica et que vous stoppez le node sur lequel il tourne ?
+
+Quand un on stoppe un node, il devient **Down** et le service continue de tourner sur les autres nodes **Ready**.
+
+**docker service ls**:
+
+```bash
+ID                            HOSTNAME         STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+asgm2wa3kkhovux4atvtyhng4     docker-desktop   Down      Active                          27.5.1
+00df17ej56jnwvx2fps2hqpoq *   main-manager     Ready     Active         Leader           28.0.4
+5jq1in53v02ikg5pk9g8uoq0e     vps-959192a6     Down      Active                          28.0.4
+```
+
+**vps-959192a6** est le node qui a été stoppé.
+
+Une vision plus détaillée avec `docker service ps woodyweb`:
+
+```bash
+ID             NAME             IMAGE                         NODE           DESIRED STATE   CURRENT STATE            ERROR     PORTS
+gz9dc5p7vhir   woodyweb.1       goatuser17/woodytoys-web:v1   main-manager   Running         Running 26 minutes ago     
+nxt6ct3i10rs   woodyweb.2       goatuser17/woodytoys-web:v1   main-manager   Running         Running 5 minutes ago      
+yhgi64uviv4y    \_ woodyweb.2   goatuser17/woodytoys-web:v1   vps-959192a6   Shutdown        Running 26 minutes ago     
+```
+
+Le service est toujours en cours d'exécution sur le node **main-manager** et le node **vps-959192a6** est en état de **Shutdown**.
+
+Si on avait 'scalé' le service à un seul replica et que le node sur lequel il tourne est stoppé, le service ne serait plus accessible car il n'y aurait plus de replica en cours d'exécution. Après un certain temps, le service serait redémarré sur un autre node **Ready**.
 
 ## 3. DNS Round robin
 
