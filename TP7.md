@@ -150,20 +150,19 @@ Et voici tous ceux impliqués dans le chiffrement des mails :
 
 **Analysez votre capture Wireshark**
 
-- Démarrez une capture Wireshark sur votre poste client avant d'envoyer un message depuis un compte de votre domaine, puis de le recevoir.  
+- Démarrez une capture Wireshark sur votre poste client avant d'envoyer un message depuis un compte de votre domaine, puis de le recevoir.
 
 Capture de l'envoi :  
 ![](./Attachments/TP7.md/capture_envoi.png)
 Capture de la réception :  
 ❓️
 
-
-- Pour l'envoi, quel est le numéro de port utilisé? S'agit-il de TLS implicite ou explicite (voir STARTTLS) ?  
+- Pour l'envoi, quel est le numéro de port utilisé? S'agit-il de TLS implicite ou explicite (voir STARTTLS) ?
 
 Dans le cas de l'envoi d'un mail, le port nº465, impliquant donc qu'il s'agit de TLS implicite.
 ![](./Attachments/TP7.md/port_envoi_message.png)
 
-- Même question pour la réception.  
+- Même question pour la réception.
 
 ❓️
 
@@ -194,7 +193,7 @@ Voici le record SPF dans le fichier "l1-7.zone" du serveur DNS :
 Et enfin le test effectué par MXtoolbox :
 ![](./Attachments/TP7.md/spf_mxtoolbox_test.png)
 
-- Indiquez les résultats de l'envoi d'un mail vers une adresse extérieure.  
+- Indiquez les résultats de l'envoi d'un mail vers une adresse extérieure.
 
 Se référer à la procédure de validation utilisée pour la certification TLS.
 
@@ -208,7 +207,7 @@ Se référer à la procédure de validation utilisée pour la certification TLS.
 
 ❓️
 
-- Montrez et commentez le résultat de l'analyse DKIM Validator.  
+- Montrez et commentez le résultat de l'analyse DKIM Validator.
 
 ![](./Attachments/TP7.md/dkim_verif.png)
 
@@ -221,10 +220,11 @@ Se référer à la procédure de validation utilisée pour la certification TLS.
 - Montrez le score SpamAssassin et commentez-le. Comment l'optimiser?
 
 Voici le score décerné par l'outil dkimvalidator :
+
 ```
 SpamAssassin Score: 0.206  ⚠️
 Message is NOT marked as spam
-Points breakdown: 
+Points breakdown:
  0.0 RCVD_IN_VALIDITY_CERTIFIED_BLOCKED RBL: ADMINISTRATOR NOTICE:
                             The query to Validity was blocked.  See
                             https://knowledge.validity.com/hc/en-us/articles/20961730681243
@@ -254,7 +254,7 @@ Points breakdown:
  0.1 DKIM_SIGNED            Message has a DKIM or DK signature, not necessarily
                             valid
  0.1 DKIM_INVALID           DKIM or DK signature exists, but is not valid
- ```
+```
 
 ## 2.3. Filtrage du spam
 
