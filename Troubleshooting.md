@@ -16,7 +16,7 @@ Le mail est malgré tout arrivé dans la boîte de l'adresse alors que ça ne de
 
 ### Spécifications de l'environnement
 
-Spécifications de la machine hôte, soit la machine qui fait tourner le conteneur Docker dans lequel fonctionne le serveur mail :
+Spécifications de la machine hôte, soit la machine qui fait tourner le conteneur Docker dans lequel fonctionne le serveur mail :  
 ![](./Attachments/Troubleshooting.md/specs_host.png)
 
 Illustration de l'infrastructure :  
