@@ -144,6 +144,39 @@ Si on avait 'scalé' le service à un seul replica et que le node sur lequel il 
 
 Documentez la mise en oeuvre du Round Robin DNS, et montrez qu'il fonctionne en documentant les commandes ou manipulations de validation.
 
+Nous avons commencé par ajouter les lignes suivantes dans le fichier `l1-7.zone` du DNS:
+
+```zone
+web.l1-7.ephec-ti.be.   IN A   54.36.181.82 ; VPS Main
+web.l1-7.ephec-ti.be.   IN A   54.36.182.1  ; VPS 2
+```
+
+Donc les enregistrements de type **A** qui pointent vers chaque noeuds du Swarm.
+
+Puis nous avons rebuild le dns avec la commande `docker compose down dns-l1-7 && docker compose up -d dns-l1-7`. Nous avons ensuite vérifié que les enregistrements étaient bien pris en compte avec la commande `for i in {1..5}; do dig +short web.l1-7.ephec-ti.be; echo "-----"; done`.
+
+<img src="https://github.com/ShiSui97x/EphecCourses/blob/main/docs/images/tp8_screenshots/dig_rr.png?raw=true" width="80%">
+
+En effectuant la commande à plusieurs reprises, nous avons pu constater que l'adresse IP retournée changeait à certains instants, ce qui prouve que le Round Robin DNS fonctionne.
+
+Nous avons également testé l'accès au service via la commande `curl http://web.l1-7.ephec-ti.be:8080/` et nous avons pu accéder au service sans problème.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>WoodyToys Swarm Gang🐝</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+<body style="text-align:center; font-family:sans-serif;">
+    <h1>🔥 Hello from Swarm-ready Web Server 🔥</h1>
+    <p>Made with love by the l1-7 hive. Bzzzzzz🐝</p>
+</body>
+</html>
+```
+
 ## 4. Pour aller plus loin
 
 Documentez vos recherches, manipulations et conclusions sur les trois points d'approfondissement proposés si vous les avez réalisés.  
