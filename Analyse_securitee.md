@@ -1,4 +1,5 @@
 # Analyse de Sécurité
+Thomas CISERANE: ShiSui97x
 
 ## Schéma réseau de l’infrastructure
 
@@ -18,6 +19,5 @@ Dans le cadre de notre infrastructure (mise en place entre le TP3 et le TP7), pl
 | Service Web         |     |
 | Service Mail        |     |
 | Fichiers de config  |     |
-| Certificats SSL     |     |
 | Données utilisateurs|     |
 | Accès SSH           |     |
