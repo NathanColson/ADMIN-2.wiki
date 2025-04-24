@@ -1,5 +1,5 @@
 # Analyse de Sécurité
-Thomas CISERANE: ShiSui97x
+Thomas CISERANE: ShiSui97x, Shi
 
 Nathan Colson : NathanColson
 
