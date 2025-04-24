@@ -26,50 +26,18 @@ Dans le cadre de notre infrastructure (mise en place entre le TP3 et le TP7), pl
 
 ## 4.1.2 Vulnérabilités et menaces
 
-Les vulnérabilités et potentielles menaces ont été identifiées à partir des biens cités plus haut. Bien que certaines vulnérabilités aient déjà été anticipées (cf. configuration SSH et firewall), elles sont listées ici dans un souci d’exhaustivité.
+Les vulnérabilités et potentielles menaces ont été identifiées à partir des biens cités plus haut.
 
-### VPS
-
-#### Vulnérabilités
-- **Mises à jour système manquantes** : un système non patché peut contenir des failles connues (CVE) exploitables.
-- **Ports inutiles ouverts**
-- **Accès SSH mal configuré** : en l’absence d’une politique stricte (authentification par clés, fail2ban), le serveur serait vulnérable aux attaques bruteforce.
-- **Services tournant en root** : certains services lancés avec des privilèges trop élevés pourraient être détournés.
-- **Logs insuffisants ou non surveillés** : absence de journalisation ou de monitoring pourrait retarder la détection d’un incident.
-
-#### Menaces associées
-- **Escalade de privilèges** : via une faille kernel ou un process mal isolé, un attaquant peut obtenir les droits root.
-- **Déni de service (DoS)** : par surcharge réseau ou exploitation d’une vulnérabilité système, le VPS devient inutilisable.
-- **Prise de contrôle complète** : via SSH compromis ou une faille RCE, l’attaquant accède à tous les services déployés.
-- **Altération ou vol de données sensibles** : accès aux fichiers de config, données en clair, credentials dans `/etc` ou montés via volumes.
-- **Pivot vers d’autres cibles** : une fois le VPS compromis, il peut servir de point de rebond pour attaquer d’autres infrastructures.
-
-#### Base de la réflexion (Enjeux liés CIA)
-- **Confidentialité** : accès aux fichiers sensibles, secrets de config, clés privées.
-- **Intégrité** : modification des services ou des configurations sans détection.
-- **Disponibilité** : si le VPS tombe, tout s’effondre.
-
-### Docker
-
-#### Vulnérabilités
-- **Images non sécurisées** : si une image provient d’une source non fiable ou n’est pas régulièrement mise à jour, elle peut embarquer des failles ou malwares.
-- **Absence de contrôle des dépendances** : des bibliothèques vulnérables à l’intérieur des images peuvent être exploitées (ex : CVE dans une librairie PHP ou nginx).
-- **Volumes montés en clair** : exposition potentielle de fichiers sensibles de l’hôte dans les conteneurs.
-- **Conteneurs avec privilèges élevés** : si le flag `--privileged` est utilisé, le conteneur peut échapper à l’isolement.
-- **Réseaux inter-conteneurs non isolés** : si tous les services sont sur le même bridge réseau Docker, une compromission d’un conteneur peut contaminer les autres.
-
-#### Menaces associées
-- **Escalade latérale** : compromission d’un conteneur → rebond vers d’autres conteneurs ou vers l’hôte.
-- **Exécution de code malveillant** : via une image corrompue ou un script injecté dans un conteneur.
-- **Fuite d’informations sensibles** : si des volumes montés contiennent des credentials, logs ou secrets.
-- **Utilisation comme point d’accès pour un botnet** : un conteneur compromis peut lancer des scans réseau, des attaques DoS ou être utilisé pour miner de la crypto.
-
-#### Enjeux liés (CIA)
-- **Confidentialité** : données internes exposées si isolation rompue.
-- **Intégrité** : si les images sont altérées, tout le service peut être compromis.
-- **Disponibilité** : un conteneur instable ou attaqué peut impacter tout le service (voire faire tomber le daemon Docker).
-
-
+| Bien | Vulnérabilités | Menaces | CIA impactés |
+|------|----------------|---------|--------------|
+| **VPS** | - OS non patché<br>- Services exposés mal configurés<br>- Logs absents ou insuffisants<br>- Process lancés avec trop de privilèges | - Escalade de privilèges<br>- Compromission totale du serveur<br>- DoS par surcharge ou crash système | C, I, D |
+| **Docker** | - Images non vérifiées ou obsolètes<br>- Dépendances vulnérables<br>- Conteneurs trop permissifs (`--privileged`)<br>- Volumes partagés non isolés<br>- Réseau entre conteneurs peu cloisonné | - Propagation d’une compromission<br>- Exécution de code malveillant<br>- Fuite de fichiers sensibles<br>- Utilisation du conteneur comme pivot | C, I, D |
+| **Service DNS** | - Configuration non optimale<br>- Logs absents ou insuffisants<br>- Process lancés avec trop de privilèges<br>- Pas de DNSSEC| - Compromission du service<br>- DoS par surcharge ou crash système<br>- Fuite de fichiers sensibles<br>- DNS poisoning<br>- Pourrait devenir un Open Relay | C, I, D |
+| **Service Web** | - Failles applicatives (OWASP)<br>- Mauvaise gestion des permissions des fichiers (ex: `.env`, `.git` exposés)<br>- Absence de header de sécurité <br>- Service PHP mal configuré<br>- Logs accessibles publiquement | - Injection (SQL, XSS, etc.)<br>- Vol de sessions, escalade de privilèges<br>- Altération du site<br>- RCE via vulnérabilité PHP/app | C, I, D |
+| **Service Mail** | - Relais ouvert non configuré (risque de spam)<br>- Manque d’authentification (SPF, DKIM, DMARC absents ou mal réglés)<br>- Interfaces d’admin exposées<br>- Services en clair (absence de TLS/STARTTLS)<br>- Mauvaise gestion des quotas/logs | - Utilisation comme relais de spam<br>- Phishing via usurpation de domaine<br>- Interception de mails sensibles<br>- DoS par flooding de boîtes mail | C, I, D |
+| **Fichiers de configuration** | - Mal attribution des permissions<br>- Présence de credentials en clair<br>- Sauvegardes non sécurisées<br>- Inclusion dans l’image Docker ou dans le repo Git | - Exfiltration de secrets (BDD, mail, API)<br>- Reconfiguration malveillante<br>- Rejouabilité d’accès si leak de credentials | C, I |
+| **Accès SSH** | - Clés SSH non protégées (passphrase absente)<br>- Mauvais contrôle des utilisateurs autorisés<br>- Accès root non restreint | - Brute force<br>- Prise de contrôle du VPS<br>- Mouvement latéral depuis un poste compromis | C, I, D |
+| **Données utilisateurs** | - Données stockées en clair<br>- Absence de chiffrement<br>- Manque de politique de rétention<br>- Mauvaise séparation entre utilisateurs | - Fuite d’informations personnelles<br>- Altération ou suppression de données<br>- Usurpation d’identité ou revente de données | C, I |
 
 ## 4.1.3 Analyse des risques 
 
