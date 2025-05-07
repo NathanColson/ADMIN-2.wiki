@@ -1,18 +1,24 @@
 # TP9 :  High Throughput on Woodytoys
 
-Noms des auteurs :  ....................................
-Date de réalisation : ....................................
+Noms des auteurs :  Nathan Colson
+
+Date de réalisation : 07/05/2025
 
 
 # 1. Un nouveau service Web pour WoodyToys avec Docker Stack
 
 ## Découverte du service Web 
 
-- Expliquez sur votre Wiki pourquoi l'utilisation de la directive `build`ne convient pas dans le contexte Docker Swarm. 
+- Expliquez sur votre Wiki pourquoi l'utilisation de la directive `build`ne convient pas dans le contexte Docker Swarm.
+ 
+Dans un cluster Swarm, les nœuds ne partagent pas le contexte local de construction (le répertoire avec tes Dockerfiles). Donc la directive build: ne fonctionnera pas dans un docker stack deploy. Il faut alors construire une image en local avec build puis la push sur un DockerHub pour ensuite remplacer le build par l'image de DockerHub. 
+
+Attention j'ai aussi du modifié le port du container (8081) pour qu'il ne soit pas le même sur le web (80).
+
 - Documentez sur votre Wiki les flux de données présents, en vous basant sur un schéma commenté.  
 
-<img src="../img/woody_base.png" width="700" />
-<figcaption><small>Stack Woodytoys</small></figcaption>
+![ChatGPT Image 7 mai 2025, 15_44_55](https://github.com/user-attachments/assets/64c47cab-a949-4e20-9d79-4cfb0f954bf0)
+
 
 
 
