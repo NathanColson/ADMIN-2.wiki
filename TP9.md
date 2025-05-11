@@ -125,7 +125,7 @@ time wget -qO- "http://www.l1-7.ephec-ti.be:8081/api/misc/heavy?name=toto"
 
 Deux cas ont été comparés :
 
-* **Cache Miss (1er appel)** : l'API interroge directement la base de données car le cache ne détient pas celle-ci
+* **Cache Miss (1er appel)** : l'API interroge directement la base de données car le cache ne détient pas la donnée voulue
 * **Cache Hit (2ème appel)** : réponse servie directement depuis Redis
 
 #### Résultats :
