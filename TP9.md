@@ -1,6 +1,6 @@
 # TP9 :  High Throughput on Woodytoys
 
-Noms des auteurs :  Nathan Colson
+Noms des auteurs :  Nathan Colson, Thomas CISERANE (Shi)
 
 Date de réalisation : 07/05/2025
 
@@ -11,7 +11,7 @@ Date de réalisation : 07/05/2025
 
 - Expliquez sur votre Wiki pourquoi l'utilisation de la directive `build`ne convient pas dans le contexte Docker Swarm.
  
-Dans un cluster Swarm, les nœuds ne partagent pas le contexte local de construction (le répertoire avec tes Dockerfiles). Donc la directive build: ne fonctionnera pas dans un docker stack deploy. Il faut alors construire une image en local avec build puis la push sur un DockerHub pour ensuite remplacer le build par l'image de DockerHub. 
+Dans un cluster Swarm, les nœuds ne partagent pas le contexte local de construction (le répertoire avec les Dockerfiles). Donc la directive build: ne fonctionnera pas dans un docker stack deploy. Il faut alors construire une image en local avec build puis la push sur un DockerHub pour ensuite remplacer le build par l'image de DockerHub. 
 
 Attention j'ai aussi du modifié le port du container (8081) pour qu'il ne soit pas le même sur le web (80).
 
@@ -59,8 +59,114 @@ sys	0m0.030s
 # 2. Mise en place d'une cache
 
 - Documentez la mise en place du service Redis
-- Documentez les mesures de performances obtenues après cette modification. 
+
+Tout d'abord dans le `docker-compose.yaml` nous avons rajouter le service `redis` qui servira de cache :
+
+```Dockerfile
+redis:
+image: redis:8
+deploy:
+    replicas: 1
+```
+
+Pour un usage basique de **Redis** nous utilisons l'image officielle directement et non une image personalisée.
+
+Ensuite nous avous modifié le backend `api/main.py` pour la mise en place du **Cache Aside**, notamment pour les routes API suivantes :
+
+```Python
+@app.route('/api/misc/heavy', methods=['GET'])
+def get_heavy():
+    # TODO TP9: cache ?
+    name = request.args.get('name')
+    cache_key = f'heavy:{name}'
+    cached_value = redis_db.get(cache_key)
+
+    if cached_value:
+        return f'cache: {datetime.now()} - {cached_value}'
+
+    # Cache Miss
+    r = woody.make_some_heavy_computation(name)
+    redis_db.setex(cache_key, 120, r)
+    # on rajoute la date pour pas que le resultat ne soit mis en cache par le browser
+    return f'db: {datetime.now()}: {r}'
+
+...
+
+@app.route('/api/products/last', methods=['GET'])
+def get_last_product():
+    # TODO TP9: put in cache ? cache duration ?
+    cache_key = 'last_product'
+    cached_value = redis_db.get(cache_key)
+
+    if cached_value:
+        return f'cache: {datetime.now()} - {cached_value}'
+
+    # Cache miss
+    last_product = woody.get_last_product()  # note: it's a very slow db query
+    redis_db.setex(cache_key, 120, last_product)
+    return f'db: {datetime.now()} - {last_product}'
+
+```
+
+Pour éviter les `.decode()` pour chaque valeur de cache récupérée, `redis_db` est devenu
+```Python
+redis_db = redis.Redis(host='redis', port=6379, db=0, decode_responses=True)
+```
+Où `decode_responses=True` le fait automatiquement. Puis nous avons reconstruit l'image, poussé sur Docker Hub et mise à jour le service. Nous aurions pu utiliser `docker service update --image goatuser17/woody-api:latest woody_api` pour mettre à jour le service `woody_api` mais nous avons réutilisé la commande `docker stack deploy -c docker-compose.yml woody` qui remet à jour tous les services en cours.
+ 
+
+- Documentez les mesures de performances obtenues après cette modification.
+
+Nous avons mesuré le temps d'accès à l'endpoint `/api/misc/heavy?name=toto` avec la commande :
+
+```bash
+time wget -qO- "http://www.l1-7.ephec-ti.be:8081/api/misc/heavy?name=toto"
+```
+
+Deux cas ont été comparés :
+
+* **Cache Miss (1er appel)** : l'API interroge directement la base de données car le cache ne détient pas celle-ci
+* **Cache Hit (2ème appel)** : réponse servie directement depuis Redis
+
+#### Résultats :
+
+<img src="./Attachments/TP9/test_heavy.jpg" alt="Test API Heavy" width="80%">
+
+Sous forme de tableau:
+
+| Type de requête | Temps total (`real`) |
+| --------------- | -------------------- |
+| Cache Miss      | 5.029s               |
+| Cache Hit       | 0.022s               |
+
+Nous avons également mesuré le temps d'accès à l'endpoint `/api/products/last` avec la commande:
+
+```bash
+time wget -qO- "http://www.l1-7.ephec-ti.be:8081/api/products/last"
+```
+
+#### Résultats :
+<img src="./Attachments/TP9/test_products_last.jpg" alt="Test API Last Product" width="80%">
+
+Sous forme de tableau:
+
+| Type de requête | Temps total (`real`) |
+| --------------- | -------------------- |
+| Cache Miss      | 15.118s              |
+| Cache Hit       | 0.019s               |
+
+
 - Analysez ces mesures : Est-ce que cette cache améliore les performances ? de combien ?
+
+L’implémentation du cache permet une réduction significative du temps de réponse :
+* **Gain de performance ≈ 228.591x plus rapide** pour `/api/misc/heavy?name=toto`
+* **Gain de performance ≈ 795.947x plus rapide** pour `/api/products/last`
+* Réduction de charge sur le backend et la base de données
+* Temps de réponse quasi-instantané pour les appels répétés
+
+Pour un vision plus concrète nous aurions pu effctuer des moyennes mais juste avec 1 appel(Cache Hit) nous avons déjà un ordre de grandeur.
+
+En outre, ces résultats reflètent l'impact sur les performances globales, en particulier pour des services à latence élevée, que peut avoir une simple stratégie de mise en cache.
 
 # 3. CDN
 
