@@ -164,7 +164,7 @@ L’implémentation du cache permet une réduction significative du temps de ré
 * Réduction de charge sur le backend et la base de données
 * Temps de réponse quasi-instantané pour les appels répétés
 
-Pour un vision plus concrète nous aurions pu effctuer des moyennes mais juste avec 1 appel(Cache Hit) nous avons déjà un ordre de grandeur.
+Pour un vision plus concrète nous aurions pu effectuer des moyennes mais juste avec 1 appel(Cache Hit) nous avons déjà un ordre de grandeur.
 
 En outre, ces résultats reflètent l'impact sur les performances globales, en particulier pour des services à latence élevée, que peut avoir une simple stratégie de mise en cache.
 
