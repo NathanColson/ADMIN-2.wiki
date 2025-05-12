@@ -198,6 +198,6 @@ Donc au lieu d'utiliser une seule base de données pour tout, on divise:
 
 #### Inconvénients :
 
-* **Complexité accrue** : Nécessite plus de composants (réplication, synchro des données, gestion des incohérences temporaires).
+* **Complexité accrue** : Nécessite plus de composants (copie de la base de donées , synchronisation des données, gestion des incohérences temporaires).
 * **Temps réel pas garanti** : Il y a souvent une **latence** entre une écriture et sa disponibilité en lecture.
 
