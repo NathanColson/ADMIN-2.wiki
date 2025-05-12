@@ -179,4 +179,25 @@ Citer et expliquer sur votre Wiki une solution pour améliorer les performances 
 
 
 Par exemple celle ci:
-<img src="../img/woody_cqrs.png" width="700" />
+
+<img src="https://epheclln.github.io/admin-II/img/woody_cqrs.png" width="700" />
+
+### Solution pour améliorer les performances DB : l'architecture CQRS
+
+_Command Query Responsibility Segregation(CQRS) is a software pattern that divides the system into two distinct parts, an append-optimised command side and a read-optimised query side._ -Wikipedia
+
+Donc au lieu d'utiliser une seule base de données pour tout, on divise:
+* Une base de données pour les **Commandes** (création, modification, suppression)
+* Ici, une copie de cette base de données optimisée pour les **Lectures**
+
+#### Avantages :
+
+* **Scalabilité améliorée** : on peut scaler indépendamment les lectures (souvent plus fréquentes) sans impacter les écritures.
+* **Optimisation ciblée** : chaque base peut être optimisée pour son usage (ex : indexation pour lecture rapide).
+* **Moins de contention** : les lectures n’interfèrent pas avec les écritures lourdes.
+
+#### Inconvénients :
+
+* **Complexité accrue** : Nécessite plus de composants (réplication, synchro des données, gestion des incohérences temporaires).
+* **Temps réel pas garanti** : Il y a souvent une **latence** entre une écriture et sa disponibilité en lecture.
+
