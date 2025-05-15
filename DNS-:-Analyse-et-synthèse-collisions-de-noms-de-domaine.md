@@ -2,7 +2,7 @@
 
 Autheur : **Nathan Colson** 
 
-Date : 16/05/2025
+Date : 15/05/2025
 
 ## Introduction : rôle et fonctionnement du DNS
 
@@ -76,6 +76,10 @@ Pour finir le `.ph` qui redirige tou domaine inexistant vers une IP fixe sans op
 
 
 De plus, il existe des fournisseurs qui proposent des sous-domaines commercialisés comme des TLD alternatifs, par exemple `*.com.de` présenté abusivement comme « nouveau TLD allemand ». Les requêtes vers des domaines inexistants sous com.de renvoient aussi une IP et un serveur mail par défaut.
+
+## Conclusion : 
+
+Les exemples ci-dessus montrent que des paramétrages atypiques du DNS peuvent introduire des vulnérabilités sérieuses pour la sécurité des réseaux. Une collision de nom de domaine entre un réseau privé et l’Internet public peut entraîner des fuites de données involontaires et permettre à des acteurs malveillants d’usurper des services de confiance. Dans le cas de `.kids`, si Talos n’avait pas agi de manière responsable, un attaquant opportuniste aurait pu détourner des communications internes en enregistrant le domaine collisionnel avant qu’il ne soit bloqué. De même, les TLD pratiquant le wildcard pour les domaines inexistants posent un risque d’interception de trafic : des emails, au lieu d’être rejetés, sont acceptés par des serveurs tiers non sollicités, ce qui soulève des questions de confidentialité et de conformité.
 
 ## Bibiographie
 
