@@ -2,7 +2,7 @@
 
 Autheur : **Nathan Colson** 
 
-Date : 13/05/2025
+Date : 16/05/2025
 
 ## Introduction : rôle et fonctionnement du DNS
 
@@ -63,3 +63,28 @@ Concrètement, cela signifie que si par erreur un utilisateur envoie un mail à 
 
 ![image](https://github.com/user-attachments/assets/aa44d6d4-fc0a-4bc0-bf25-0d3d98e405f9)
 
+Un autre exemple est le `.vg`, il renvoie également une IP par défaut pour tout nom non enregistré mais contrairement à `.ws`, il ne fournit pas d’enregistrement MX explicite. À première vue, l’absence de MX pourrait sembler positive. 
+![image](https://github.com/user-attachments/assets/629ddee4-0fd7-4389-85e9-60133fc4b24c)
+
+![image](https://github.com/user-attachments/assets/b70fb463-c197-40d6-9245-dab90e4e6625)
+
+La différence avec .ws est que ce serveur .vg semble rejeter systématiquement les mails après connexion (erreur SMTP 550), évitant l’interception silencieuse du contenu. Néanmoins, le simple fait qu’une machine accepte la connexion peut suffire à tromper un expéditeur sur l’existence du destinataire, ou à faire perdre du temps avant qu’un rejet soit généré.
+
+Pour finir le `.ph` qui redirige tou domaine inexistant vers une IP fixe sans opérer de serveur mail d'écoute. Le mail échoue donc, mais la résolution DNS a tout de même renvoyé une adresse au lieu d’un NXDOMAIN, ce qui peut causer des erreurs applicatives. 
+
+![image](https://github.com/user-attachments/assets/19a44411-5293-40f8-92e0-be0bbb9f855e)
+
+
+De plus, il existe des fournisseurs qui proposent des sous-domaines commercialisés comme des TLD alternatifs, par exemple `*.com.de` présenté abusivement comme « nouveau TLD allemand ». Les requêtes vers des domaines inexistants sous com.de renvoient aussi une IP et un serveur mail par défaut.
+
+## Bibiographie
+
+[Jaeson Schultz, Adam Katz – “What’s in a name? Strange behaviors at top-level domains creates uncertainty in DNS” (Cisco Talos blog, 29 août 2023)](https://blog.talosintelligence.com/whats-in-a-name/)
+
+[Syllabus Administration Réseau I, section 3.2 Le DNS (EPHEC, cours réseau, 2021)](https://vvandenschrieck.github.io/syllabus-admin-I/3-couche-applicative/3.2.%20Le%20DNS.html#:~:text=Le%20service%20DNS%20est%20un,des%20questions%20telles%20que)
+
+[Syllabus Administration Réseau II, Gestion et sécurisation d’une zone DNS publique](https://epheclln.github.io/admin-II/th%C3%A9orie/5.%20Gestion%20et%20s%C3%A9curisation%20d'une%20zone%20DNS%20publique.html)
+
+[Cisco, Présentation du système de noms de domaine (DNS)](https://www.cisco.com/c/fr_ca/support/docs/ip/domain-name-system-dns/12683-dns-descript.html)
+
+[Cisco, Enregistrements de ressources DNS](https://www.cisco.com/c/fr_ca/support/docs/ip/domain-name-system-dns/12684-dns-resource.html)
