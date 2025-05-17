@@ -171,8 +171,36 @@ En outre, ces résultats reflètent l'impact sur les performances globales, en p
 # 3. CDN
 
 - Documentez la mise en oeuvre du CDN dans le service Web
-- Documentez les mesures de performances obtenues après cette modification. 
-- Analysez les résultats obtenus.  
+
+Avertissement : Le CDN n'est **pas fonctionnel**.
+
+Voici dans un premier temps la ressource CDN créée sur le portail de Gcore :
+![](image-1.png)
+
+Il est ensuite requis d'indiquer la ressource suivante dans le fichier de configuration de notre serveur DNS :
+![](image-2.png)
+
+Cela a été fait. Le fichier l1-7.zone du serveur DNS a été modifié et le serveur redéployé avec cette nouvelle configuration. Cela se vérifie en attachant un terminal Shell directement sur le conteneur du serveur et en allant vérifier que la record est bel et bien présent dans le fichier de zone :
+![](image-3.png)
+
+Cependant, malgré cet ajout, le portail de Gcore signale que la configuration du DNS n'est pas effective :
+![](image-4.png)  
+Nous n'avons pas été en mesure d'élucider ce problème, même en faisant appel à des outils d'intelligence artificielle.
+
+Après cela, nous avons tout de même modifié le fichier index.html du site web de Woodytoys de sorte à ce que l'image en arrière-plan ne soit plus délivrée par notre serveur web mais par la ressource CDN, ce en modifiant sa source :
+![](image-6.png)
+
+Et sans surprise, nous faisons face à un problème. En retournant sur la page web de Woodytoys, la nouvelle page est alors servie (cela se confirme par le changement de la source de l'image dans le code HTML) or, elle est introuvable étant donné que notre CDN ne fonctionne pas, résultant donc un arrière-plan vide à l'exception de l'alt text :
+![](image-5.png)
+
+- Documentez les mesures de performances obtenues après cette modification.
+
+On peut dire qu'étant donné l'absence d'image, les performances ont été drastiquement améliorées ! Plus sérieusement, étant donné que le CDN n'est pas fonctionnel, la mesure de performance n'a été effectuée.
+
+- Analysez les résultats obtenus.
+
+Le résultat obtenu n'est pas celui escompté. Il aurait fallu une image de fond chargée plus rapidement étant donné le changement de source mais cela s'avère être un échec et les analyses n'ont donc pas pu être réalisées.
+
 # 4. Database
 
 Citer et expliquer sur votre Wiki une solution pour améliorer les performances au niveau d'une DB? (une brève description et la présentation de l'un ou l'autre avantage, inconvenient, particularité, ... sont suffisants)
