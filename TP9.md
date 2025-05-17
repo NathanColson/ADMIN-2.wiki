@@ -174,24 +174,24 @@ En outre, ces résultats reflètent l'impact sur les performances globales, en p
 
 Avertissement : Le CDN n'est **pas fonctionnel**.
 
-Voici dans un premier temps la ressource CDN créée sur le portail de Gcore :
-![](image-1.png)
+Voici dans un premier temps la ressource CDN créée sur le portail de Gcore :  
+![image](https://github.com/user-attachments/assets/ab753b84-4c17-407f-a188-fe55be5b23a8)
 
-Il est ensuite requis d'indiquer la ressource suivante dans le fichier de configuration de notre serveur DNS :
-![](image-2.png)
+Il est ensuite requis d'indiquer la ressource suivante dans le fichier de configuration de notre serveur DNS :  
+![image](https://github.com/user-attachments/assets/c611c39e-d983-4509-9771-aa5fa16c7dbb)
 
-Cela a été fait. Le fichier l1-7.zone du serveur DNS a été modifié et le serveur redéployé avec cette nouvelle configuration. Cela se vérifie en attachant un terminal Shell directement sur le conteneur du serveur et en allant vérifier que la record est bel et bien présent dans le fichier de zone :
-![](image-3.png)
+Cela a été fait. Le fichier l1-7.zone du serveur DNS a été modifié et le serveur redéployé avec cette nouvelle configuration. Cela se vérifie en attachant un terminal Shell directement sur le conteneur du serveur et en allant vérifier que la record est bel et bien présent dans le fichier de zone :  
+![image](https://github.com/user-attachments/assets/75bd864c-9d7f-4cbc-a7af-9b75d1e61e17)
 
-Cependant, malgré cet ajout, le portail de Gcore signale que la configuration du DNS n'est pas effective :
-![](image-4.png)  
+Cependant, malgré cet ajout, le portail de Gcore signale que la configuration du DNS n'est pas effective :  
+![image](https://github.com/user-attachments/assets/12f1f25b-d98a-4504-bf0e-c6b695d35fca)  
 Nous n'avons pas été en mesure d'élucider ce problème, même en faisant appel à des outils d'intelligence artificielle.
 
-Après cela, nous avons tout de même modifié le fichier index.html du site web de Woodytoys de sorte à ce que l'image en arrière-plan ne soit plus délivrée par notre serveur web mais par la ressource CDN, ce en modifiant sa source :
-![](image-6.png)
+Après cela, nous avons tout de même modifié le fichier index.html du site web de Woodytoys de sorte à ce que l'image en arrière-plan ne soit plus délivrée par notre serveur web mais par la ressource CDN, ce en modifiant sa source :  
+![image](https://github.com/user-attachments/assets/583b075e-f436-423b-a501-306aa908e5bb)
 
-Et sans surprise, nous faisons face à un problème. En retournant sur la page web de Woodytoys, la nouvelle page est alors servie (cela se confirme par le changement de la source de l'image dans le code HTML) or, elle est introuvable étant donné que notre CDN ne fonctionne pas, résultant donc un arrière-plan vide à l'exception de l'alt text :
-![](image-5.png)
+Et sans surprise, nous faisons face à un problème. En retournant sur la page web de Woodytoys, la nouvelle page est alors servie (cela se confirme par le changement de la source de l'image dans le code HTML) or, elle est introuvable étant donné que notre CDN ne fonctionne pas, résultant donc un arrière-plan vide à l'exception de l'alt text :  
+![image](https://github.com/user-attachments/assets/c9930772-fa24-4d0f-90d4-df593c986cfc)
 
 - Documentez les mesures de performances obtenues après cette modification.
 
