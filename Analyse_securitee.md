@@ -14,7 +14,7 @@ Julien Willems : jwillems202415
 
 Le schéma ci-dessus représente l'architecture Docker déployée sur notre VPS sécurisé via UFW et Fail2Ban, celui-ci héberge plusieurs conteneurs que nous avons décidés d'organiser en deux zones distinctes :
 
-* **DMZ ** : Contient les services exposés à Internet, donc l'extérieur : Un serveur web (ports 80/tcp, 443/tcp) qui est dans le sous-réseaux `172.22.0.0/16` avec l'IP `172.22.0.3/16`, un serveur de messagerie (ports 25/tcp, 143/tcp, 465/tcp, 587/tcp, 993/tcp, 995/tcp, 110/tcp, 4190/tcp) qui est dans le le sous-réseaux `172.23.0.0/16` avec l'IP `172.23.0.2/16`, et un serveur DNS (ports 53 TCP/UDP et celui exposé par docker 953/tcp) qui est dans le le sous-réseaux `172.18.0.0/16` avec l'IP `172.18.0.2/16` .
+* **DMZ** : Contient les services exposés à Internet, donc l'extérieur : Un serveur web (ports 80/tcp, 443/tcp) qui est dans le sous-réseaux `172.22.0.0/16` avec l'IP `172.22.0.3/16`, un serveur de messagerie (ports 25/tcp, 143/tcp, 465/tcp, 587/tcp, 993/tcp, 995/tcp, 110/tcp, 4190/tcp) qui est dans le le sous-réseaux `172.23.0.0/16` avec l'IP `172.23.0.2/16`, et un serveur DNS (ports 53 TCP/UDP et celui exposé par docker 953/tcp) qui est dans le le sous-réseaux `172.18.0.0/16` avec l'IP `172.18.0.2/16` .
 
 * **Zone sécurisée (172.21.0.0/16)** : Cette zone contient les services internes, comme le conteneur MariaDB (base de données) avec l'IP `172.21.0.2/16` et la partie de PHP non exposée non exposée à l'extérieur, avec l'IP `172.21.0.3/16`, qui intéragit avec la base de données.
 * **Admin/Host (poste d'administration)** : Machine de gestion accédant au VPS via SSH clé uniquement (port 8139, elle sert uniquement à l’administration.
