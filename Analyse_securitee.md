@@ -10,6 +10,42 @@ Julien Willems : jwillems202415
 
 ![Schéma réseau](https://github.com/NathanColson/ADMIN-2/blob/thomas/analyse_securitee_schema_reseau.drawio.png?raw=true)
 
+### **Description et justification du schéma réseau**
+
+Le schéma ci-dessus représente l'architecture Docker déployée sur notre VPS sécurisé via UFW et Fail2Ban, celui-ci héberge plusieurs conteneurs que nous avons décidés d'organiser en deux zones distinctes :
+
+* **DMZ ** : Contient les services exposés à Internet, donc l'extérieur : Un serveur web (ports 80/tcp, 443/tcp) qui est dans le sous-réseaux `172.22.0.0/16` avec l'IP `172.22.0.3/16`, un serveur de messagerie (ports 25/tcp, 143/tcp, 465/tcp, 587/tcp, 993/tcp, 995/tcp, 110/tcp, 4190/tcp) qui est dans le le sous-réseaux `172.23.0.0/16` avec l'IP `172.23.0.2/16`, et un serveur DNS (ports 53 TCP/UDP et celui exposé par docker 953/tcp) qui est dans le le sous-réseaux `172.18.0.0/16` avec l'IP `172.18.0.2/16` .
+
+* **Zone sécurisée (172.21.0.0/16)** : Cette zone contient les services internes, comme le conteneur MariaDB (base de données) avec l'IP `172.21.0.2/16` et la partie de PHP non exposée non exposée à l'extérieur, avec l'IP `172.21.0.3/16`, qui intéragit avec la base de données.
+* **Admin/Host (poste d'administration)** : Machine de gestion accédant au VPS via SSH clé uniquement (port 8139, elle sert uniquement à l’administration.
+
+Chaque service critique est dans un bridge Docker dédié pour éviter les fuites inter-conteneurs et es IP affichées dans le schéma sont issues de ces réseaux Docker personnalisés.
+
+### **Pourquoi deux conteneurs PHP ?**
+
+* **PHP (DMZ)** : La partie accessible publiquement pour gérer l’interface web.
+* **PHP (zone sécurisée)** : Le backend qui interagit directement avec la base, uniquement en réseau privé, pour limiter les accès directs à la base de donées depuis l'extérieur.
+
+### Clarifications des ports ouverts
+
+| Port     | Service     | Exposé à Internet ? |
+| -------- | ----------- | ------------------- |
+| 80/tcp   | Web         | ✅ Oui              |
+| 443/tcp  | Web         | ✅ Oui              |
+| 25/tcp   | Mail        | ✅ Oui              |
+| 465/tcp  | Mail        | ✅ Oui              |
+| 587/tcp  | Mail        | ✅ Oui              |
+| 993/tcp  | Mail        | ✅ Oui              |
+| 995/tcp  | Mail        | ❌ Non              |
+| 143/tcp  | Mail        | ✅ Oui              |
+| 110/tcp  | Mail        | ❌ Non              |
+| 4190/tcp | Mail        | ❌ Non              |
+| 53/tcp   | DNS         | ✅ Oui              |
+| 53/udp   | DNS         | ✅ Oui              |
+| 953/tcp  | DNS (BIND)  | ❌ Non              |
+| 3306/tcp | MariaDb     | ❌ Non              |
+| 9000/tcp | PHP         | ❌ Non              |
+
 ## 4.1.1. Identification des biens
 
 Dans le cadre de notre infrastructure (mise en place entre le TP3 et le TP7), plusieurs biens critiques ont été identifiés. Ces biens sont répartis entre couches hôtes (VPS) et couches conteneurisées (Docker), et sont essentiels au bon fonctionnement, à la confidentialité et à l'intégrité des services.
