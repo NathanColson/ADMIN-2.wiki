@@ -201,7 +201,9 @@ Se référer à la procédure de validation utilisée pour la certification TLS.
 
 - Documentez brièvement les étapes de mise en place du DKIM.
 
-❓️
+Pour DKIM nous avons commencé par utilisé la commande `docker exec -it <CONTAINER_NAME> setup config dkim` afin de générer un paire de clés, puis dans `mail.txt` nous avons notre RR `mail._domainkey IN      TXT [.....]; ----- DKIM key mail for l1-7.ephec-ti.be`.
+
+Nous avons ensuite ajouté ce RR dans notre fichier `l1-7.zone` de notre DNS puis relancé le DNS.
 
 - Validez cette configuration en montrant un en-tête de mail
 
