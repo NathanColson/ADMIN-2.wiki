@@ -260,7 +260,16 @@ Points breakdown:
 
 - Documentez brièvement l'activation et la configuration de SpamAssassin.
 
-❓️
+Nous avons activé et configuré SpamAssassin en modifiant les lignes ci-dessous du fichier `mailserver.env`:
+
+```env
+ENABLE_SPAMASSASSIN=1
+...
+SPAMASSASSIN_SPAM_TO_INBOX=1
+...
+MOVE_SPAM_TO_JUNK=1
+...
+```
 
 - Validez son fonctionnement via la réception d'un email valide
 
@@ -268,7 +277,7 @@ Se référer à la section testant l'envoi de mails.
 
 - Validez son fonctionnement via la réception d'un email suspect
 
-POur ce faire nous avons envoyer un mail, avec le contenu recommendé pour avoir le score de spam le plus haut, depuis l'extérieur et nous l'avons bien reçu dans les Spams:
+Pour ce faire nous avons envoyer un mail, avec le contenu recommendé pour avoir le score de spam le plus haut, depuis l'extérieur et nous l'avons bien reçu dans les Spams:
 
 <img src="https://github.com/NathanColson/ADMIN-2/blob/thomas/tp7_spamAssassin/junk_received.png?raw=true" alt="Spam reçu" title="Spam reçu" width="50%">
 
