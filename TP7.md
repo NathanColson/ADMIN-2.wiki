@@ -209,7 +209,7 @@ Nous avons ensuite ajouté ce RR dans notre fichier `l1-7.zone` de notre DNS pui
 
 Voici un en-tête de mail après test:
 
-<img src="https://github.com/NathanColson/ADMIN-2/blob/thomas/tp7_spamAssassin/entete_dkim.png?raw=true" alt="DKIM SIG" title="DKIM Sig" width="50%">
+<img src="https://github.com/NathanColson/ADMIN-2/blob/thomas/tp7_spamAssassin/entete_dkim.png?raw=true" alt="DKIM SIG" title="DKIM Sig" width="80%">
 
 - Montrez et commentez le résultat de l'analyse DKIM Validator.
 
