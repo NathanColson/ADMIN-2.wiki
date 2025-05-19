@@ -268,7 +268,11 @@ Se référer à la section testant l'envoi de mails.
 
 - Validez son fonctionnement via la réception d'un email suspect
 
-❓️ Problème : En envoyant un e-mail spam vers une adresse de notre nom de domaine, SpamAssassin ne réagit pas. Sa configuration est à réviser.
+POur ce faire nous avons envoyer un mail, avec le contenu recommendé pour avoir le score de spam le plus haut, depuis l'extérieur et nous l'avons bien reçu dans les Spams:
+
+<img src="https://github.com/NathanColson/ADMIN-2/blob/thomas/tp7_spamAssassin/junk_received.png?raw=true" alt="Spam reçu" title="Spam reçu" width="80%">
+
+<img src="https://github.com/NathanColson/ADMIN-2/blob/thomas/tp7_spamAssassin/mail_junk.png?raw=true" alt="Contenu du mail Spam" title="Contenu du mail Spam" width="80%">
 
 # 3. Serveur mail secondaire (bonus)
 
