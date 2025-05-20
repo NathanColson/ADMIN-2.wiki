@@ -91,4 +91,4 @@ Les exemples ci-dessus montrent que des paramétrages atypiques du DNS peuvent i
 
 [Cisco, Présentation du système de noms de domaine (DNS) 26 octobre 2005. Consulté le 15/05/2025](https://www.cisco.com/c/fr_ca/support/docs/ip/domain-name-system-dns/12683-dns-descript.html)
 
-[Cisco, Enregistrements de ressources DNS](https://www.cisco.com/c/fr_ca/support/docs/ip/domain-name-system-dns/12684-dns-resource.html)
+[Cisco, Enregistrements de ressources DNS 11 septembre 2018. Consulté le 15/05/2025](https://www.cisco.com/c/fr_ca/support/docs/ip/domain-name-system-dns/12684-dns-resource.html)
