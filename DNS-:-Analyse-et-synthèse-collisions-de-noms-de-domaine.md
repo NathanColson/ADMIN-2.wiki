@@ -83,12 +83,12 @@ Les exemples ci-dessus montrent que des paramétrages atypiques du DNS peuvent i
 
 ## Bibiographie
 
-[Jaeson Schultz, Adam Katz – “What’s in a name? Strange behaviors at top-level domains creates uncertainty in DNS” (Cisco Talos blog, 29 août 2023)](https://blog.talosintelligence.com/whats-in-a-name/)
+[Jaeson Schultz, Adam Katz – “What’s in a name? Strange behaviors at top-level domains creates uncertainty in DNS” (Cisco Talos blog, 29 août 2023) consulté le 15/05/2025](https://blog.talosintelligence.com/whats-in-a-name/)
 
-[Syllabus Administration Réseau I, section 3.2 Le DNS (EPHEC, cours réseau, 2021)](https://vvandenschrieck.github.io/syllabus-admin-I/3-couche-applicative/3.2.%20Le%20DNS.html#:~:text=Le%20service%20DNS%20est%20un,des%20questions%20telles%20que)
+[VAN DEN SCHRIECK Virginie - Syllabus Administration Réseau I, section 3.2 Le DNS (EPHEC, cours réseau, 2021) consulté le 15/05/2025](https://vvandenschrieck.github.io/syllabus-admin-I/3-couche-applicative/3.2.%20Le%20DNS.html#:~:text=Le%20service%20DNS%20est%20un,des%20questions%20telles%20que)
 
-[Syllabus Administration Réseau II, Gestion et sécurisation d’une zone DNS publique](https://epheclln.github.io/admin-II/th%C3%A9orie/5.%20Gestion%20et%20s%C3%A9curisation%20d'une%20zone%20DNS%20publique.html)
+[VAN DEN SCHRIECK Virginie - Syllabus Administration Réseau II, Gestion et sécurisation d’une zone DNS publique](https://epheclln.github.io/admin-II/th%C3%A9orie/5.%20Gestion%20et%20s%C3%A9curisation%20d'une%20zone%20DNS%20publique.html)
 
-[Cisco, Présentation du système de noms de domaine (DNS)](https://www.cisco.com/c/fr_ca/support/docs/ip/domain-name-system-dns/12683-dns-descript.html)
+[Cisco, Présentation du système de noms de domaine (DNS) 26 octobre 2005. Consulté le 15/05/2025](https://www.cisco.com/c/fr_ca/support/docs/ip/domain-name-system-dns/12683-dns-descript.html)
 
 [Cisco, Enregistrements de ressources DNS](https://www.cisco.com/c/fr_ca/support/docs/ip/domain-name-system-dns/12684-dns-resource.html)
