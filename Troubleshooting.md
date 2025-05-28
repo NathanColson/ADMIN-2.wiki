@@ -47,14 +47,64 @@ Le bug est encore non résolu. Se référer à l'issue #2 pour voir quelles dém
 
 # 4. Correction du bug
 
-Le bug est encore en cours de résolution.
+Nous avons corrigé le problème en activant et configurant correctement SpamAssassin via le fichier mailserver.env.
+
+```
+ENABLE_SPAMASSASSIN=1
+SPAMASSASSIN_SPAM_TO_INBOX=1
+MOVE_SPAM_TO_JUNK=1
+
+```
+
+Ces paramètres permettent :
+
+- d'activer le service SpamAssassin,
+
+- de diriger les spams vers la boîte de réception pour inspection,
+
+- de déplacer automatiquement les spams identifiés dans le dossier Junk/Spam.
+
+<img src="https://github.com/NathanColson/ADMIN-2/blob/thomas/tp7_spamAssassin/junk_received.png?raw=true" alt="Spam reçu" title="Spam reçu" width="50%">
+
+<img src="https://github.com/NathanColson/ADMIN-2/blob/thomas/tp7_spamAssassin/mail_junk.png?raw=true" alt="Contenu du mail Spam" title="Contenu du mail Spam" width="80%">
+
+Une fois le conteneur redémarré avec ces paramètres, `SpamAssassin` a commencé à analyser les e-mails entrants et à déplacer les spams vers le dossier approprié.
 
 # 5. Validation
 
 ## Procédure
 
-/
+Deux types de mails ont été envoyés pour tester le bon fonctionnement :
 
-## Vérification
+### E-mail valide :
 
-/
+Un e-mail classique sans contenu suspect a été envoyé depuis une adresse externe. Il a été reçu normalement dans la boîte de réception.
+
+### E-mail spam (GTUBE) :
+
+Un e-mail contenant la signature GTUBE a été envoyé via ProtonMail.
+
+
+Le message a bien été marqué comme spam et placé dans le dossier Junk, prouvant que SpamAssassin est désormais actif et fonctionnel.
+
+## Vérification avec Wireshark
+
+Pour valider la bonne réception et le traitement du spam :
+
+1. Lancer une capture `Wireshark` sur l'interface réseau du serveur ou de la machine hôte.
+
+Filtrer les paquets `SMTP` avec :
+
+```
+smtp
+```
+
+2. Identifier le flux TCP correspondant à l’arrivée du message suspect (GTUBE).
+
+3. Vérifier que le message contient bien le contenu GTUBE dans les paquets SMTP DATA.
+
+4. Confirmer que le serveur répond bien au client (ProtonMail) avec un code 250 de réception.
+
+
+
+La trace montre la réception d’un e-mail SMTP contenant la signature GTUBE et son traitement par le serveur.
