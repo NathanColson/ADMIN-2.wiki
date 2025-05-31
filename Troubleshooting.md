@@ -99,6 +99,9 @@ Filtrer les paquets `SMTP` avec :
 smtp
 ```
 
+![image](https://github.com/user-attachments/assets/2228170e-3204-4546-b268-a452e740db2b)
+
+
 2. Identifier le flux TCP correspondant à l’arrivée du message suspect (GTUBE).
 
 3. Vérifier que le message contient bien le contenu GTUBE dans les paquets SMTP DATA.
