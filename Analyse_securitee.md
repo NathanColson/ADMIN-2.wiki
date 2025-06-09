@@ -173,6 +173,23 @@ zone "example.com" {
 | **Éléments informatiques** | Mises à jour automatiques des images Docker (RenovateBot)              | 4, 10                  | Faible   | Moyenne        | À implémenter      | Pipeline CI/CD, notifications des CVE via GitHub.                      |
 
 ---
+### Contre mesure appliqué pendant le cours d'admin 2 
+
+| **Catégorie**              | **Contre-mesure**                                                                 | **Risque(s) ciblé(s)** | **Coût** | **Complexité** | **Statut**         | **Documentation/Maintenance**                                              |
+| -------------------------- | ---------------------------------------------------------------------------------- | ---------------------- | -------- | -------------- | ------------------ | -------------------------------------------------------------------------- |
+| **Éléments informatiques** | Sécurisation SSH : port personnalisé, clés, désactivation root                    | 5, 6                   | Faible   | Moyenne        | Fait                | Documentation interne, audit semestriel des accès.                         |
+| **Éléments informatiques** | Mise en place de Fail2Ban                                                         | 4, 6                   | Faible   | Faible         | Fait                | Logs des bannissements, alertes mail automatisées.                         |
+| **Éléments informatiques** | Firewall UFW pour limiter les ports ouverts                                       | 2, 6                   | Faible   | Faible         | Fait                | Règles sauvegardées, validation mensuelle via scan Nmap.                   |
+| **Éléments informatiques** | Certificats TLS automatisés (Let's Encrypt + cron + certbot)                     | 3, 9                   | Faible   | Moyenne        | Fait                | Cron job documenté, emplacement du cert, vérification automatique 6h.      |
+| **Éléments informatiques** | Déploiement DNSSEC sur bind9                                                      | 9                      | Moyen    | Élevée         | Fait                | Procédure signée, zone parente avec DS, documentation DNSSEC.              |
+| **Éléments informatiques** | Sécurisation email : SPF, DKIM, DMARC, alignement MX/PTR/A                        | 3, 9                   | Faible   | Moyenne        | Fait                | Fiches de configuration par domaine, vérification DNS automatisée.         |
+| **Éléments informatiques** | Chiffrement mail avec PGP sur tous les clients                                    | 9                      | Moyen    | Moyenne        | Fait                | Clés renouvelées annuellement, manuel utilisateur, vérification GPG.       |
+| **Éléments informatiques** | Anti-spam SpamAssassin sur serveurs mail                                          | 3, 9                   | Faible   | Faible         | Fait                | Logs filtrage mail, règles ajustées trimestriellement.                     |
+| **Organisation**           | Politique de moindre privilège (physique et logique)                              | 5, 8                   | Faible   | Moyenne        | Fait            | Liste des accès documentée, audit des privilèges semestriel.              |
+| **Organisation**           | Procédures de prévention sociale + formation anti-escroquerie                     | 5                      | Faible   | Faible         | À renforcer         | Procédures internes disponibles, revue annuelle, sessions de rappel.       |
+| **Organisation**           | Audits des changements système par un gestionnaire référent                      | 2, 6                   | Faible   | Moyenne        | En place            | Checklist pré-déploiement, suivi versionné.                               |
+| **Organisation**           | Diversification des hébergeurs (multi-VPS, multi-cloud)                           | 1, 6                   | Moyen    | Moyenne        | En réflexion        | Liste des prestataires alternatifs, critères de sélection en cours.       |
+
 
 ### **Explications détaillées par catégorie**
 
